@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>상가·사무실 인테리어 평당 자동 견적 & 공정 기간 계산기 (2026) | 상권리서치랩</title>
+  <meta name="description" content="업종(카페·음식점·사무실·의원)과 평수, 등급을 고르면 2026년 평당 공사비 기준 공종별 예상 견적(철거·목공·전기·설비·냉난방·마감·가구)과 공정 기간을 무료로 계산합니다.">
+  <meta name="keywords" content="상가 인테리어 비용, 카페 인테리어 평당, 사무실 인테리어 견적, 인테리어 평당 단가 2026, 상가 공사 기간, 인테리어 자동 견적, 음식점 인테리어 비용">
+  <meta name="author" content="상권리서치랩">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0B1F3A">
+  <link rel="canonical" href="https://leeyeonghwan27.github.io/web-tools/interior-quote-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="상권리서치랩 계산기 허브">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="상가·사무실 인테리어 평당 자동 견적 & 공정 기간 계산기 (2026) | 상권리서치랩">
+  <meta property="og:description" content="업종(카페·음식점·사무실·의원)과 평수, 등급을 고르면 2026년 평당 공사비 기준 공종별 예상 견적(철거·목공·전기·설비·냉난방·마감·가구)과 공정 기간을 무료로 계산합니다.">
+  <meta property="og:url" content="https://leeyeonghwan27.github.io/web-tools/interior-quote-calculator/">
+  <meta property="og:image" content="https://leeyeonghwan27.github.io/web-tools/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="상가·사무실 인테리어 평당 자동 견적 & 공정 기간 계산기 (2026) | 상권리서치랩">
+  <meta name="twitter:description" content="업종(카페·음식점·사무실·의원)과 평수, 등급을 고르면 2026년 평당 공사비 기준 공종별 예상 견적(철거·목공·전기·설비·냉난방·마감·가구)과 공정 기간을 무료로 계산합니다.">
+  <meta name="twitter:image" content="https://leeyeonghwan27.github.io/web-tools/assets/og-image.png">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+
+  <!-- ================= Google AdSense (게시자 승인 후 활성화) =================
+    1) 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 본인 게시자 ID로 교체
+    2) assets/common.js 상단 SITE.adsEnabled = true 로 변경
+    3) 각 페이지의 .ad-slot 안 AdSense <ins> 코드에 data-ad-slot 값 입력
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  ========================================================================= -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "상가·사무실 인테리어 평당 자동 견적 & 공정 기간 계산기",
+  "url": "https://leeyeonghwan27.github.io/web-tools/interior-quote-calculator/",
+  "description": "업종(카페·음식점·사무실·의원), 평수, 마감 등급을 입력해 2026년 평당 공사비 기준 공종별 예상 견적과 공정 기간을 계산하는 무료 웹 계산기.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (Web)",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "상권리서치랩"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "카페 30평 인테리어 비용은 얼마 정도인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 수도권 실무 시세로 카페는 평당 180~350만 원 범위가 흔합니다. 30평이면 표준 등급 기준 공급가액 약 6,000만~7,500만 원(평당 200~250만 원), 부가세 별도입니다. 여기에 간판·외부 사인(300~800만 원), 주방·제빵 장비, 소방·전기 증설이 별도로 붙습니다. 위 계산기에서 등급과 철거·냉난방 범위를 조정해 보세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "평당 단가가 업체마다 차이가 큰 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "같은 “평당 150만 원”이라도 포함 범위가 다르기 때문입니다. 철거·폐기물 반출, 덕트·배기, 주방 설비, 간판·사인물, 전기 증설, 냉난방, 소방 설비가 포함인지 별도인지에 따라 총액이 1.5~2배까지 벌어집니다. 견적서는 총액보다 공종별 내역과 자재 규격을 비교하셔야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "공사 기간은 보통 얼마나 걸리나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "상업공간 인테리어는 보통 25~40일(5~8주)입니다. 20평 카페는 약 4~5주, 30평 음식점은 6~7주, 90평 이상은 8~10주가 일반적입니다. 여기에 설계·견적·인허가(용도변경·소방 완비증명) 기간이 2~6주 추가됩니다. 개업일에서 역산해 공정표를 잡으세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "철거비와 폐기물 처리비는 얼마나 들까요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "철거는 평당 10~30만 원 수준이며, 20평이면 200~600만 원입니다. “철거 포함” 견적이라도 건설폐기물 반출·처리비가 빠진 경우가 많으므로 견적서에 폐기물 처리비 포함 여부를 반드시 확인하세요. 기존 시설(급배수·전기·덕트)을 재사용하면 공사비를 크게 줄일 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "간판·소방·전기 증설도 계산기에 포함되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 이 계산기는 내부 인테리어 공사 기준입니다. 외부 간판·파사드(300~800만 원), 소방 설계·완비증명, 한전 전기 증설(150~600만 원), 가스 공사, 주방·의료 장비, 엘리베이터·주차 이용료는 별도입니다. 특히 음식점은 덕트·배기와 소방이 총액을 크게 바꿉니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "의원·한의원 인테리어는 왜 비싼가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "의료 가스·배관, 고용량 전기·통신 설비, X-ray·차폐실, 방수·급배기, 위생 마감 등 일반 상가보다 설비 비중이 큽니다. 2026년 시세로 평당 180~300만 원 수준이며, 인허가(의료기관 개설·소방) 일정도 함께 고려해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "계산 결과만으로 업체와 계약해도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 예산 범위를 잡기 위한 참고용 시뮬레이션입니다. 실제 견적은 현장 실측, 기존 시설 상태, 건물 관리 규정, 자재 선택, 인허가 조건에 따라 달라집니다. 최소 2~3곳에서 같은 공종 범위로 상세 견적을 받아 비교하고, 계약서에 공사 범위·기간·추가 공사 단가·하자보수 기간을 명시하세요."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "계산기 허브",
+      "item": "https://leeyeonghwan27.github.io/web-tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "상가·사무실 인테리어 평당 견적 계산기",
+      "item": "https://leeyeonghwan27.github.io/web-tools/interior-quote-calculator/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">계산기로 바로가기</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="상권리서치랩 계산기 허브로 이동">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path d="M5 27V13.5L14 8l9 5.5V27" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M23 17l4 2.2V27h-4" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <rect x="11" y="17" width="3" height="3.2" rx=".6" fill="currentColor"/>
+            <rect x="16" y="17" width="3" height="3.2" rx=".6" fill="currentColor"/>
+            <path d="M13.5 27v-3.6h3V27" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>상권리서치랩 계산기</strong>
+          <small>by 상권리서치랩 · 무료</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="../index.html">계산기 허브</a>
+        <a href="#calculator">계산기</a>
+        <a href="#formula">계산 원리</a>
+        <a href="#basis">근거 법령</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="#kit">실무 키트</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <nav class="breadcrumb" aria-label="현재 위치">
+          <ol>
+            <li><a href="../index.html">계산기 허브</a></li>
+            <li aria-current="page">상가·사무실 인테리어 평당 견적 계산기</li>
+          </ol>
+        </nav>
+        <p class="eyebrow" style="margin-top:12px"><span class="dot"></span> 상업공간 인테리어 무료 예산 시뮬레이션</p>
+        <h1>상가·사무실 인테리어<br><em>평당 자동 견적</em>과 공정 기간</h1>
+        <p class="lead">업종과 평수, 마감 등급만 고르면 <strong>공종별 예상 견적(9개 공종)</strong>과 <strong>예상 공사 기간·주차별 공정표</strong>를 바로 보여 드립니다. 2026년 수도권 공개 시세 기준입니다.</p>
+        <ul class="hero-facts" aria-label="반영 기준">
+          <li>카페·음식점·사무실·의원 4개 업종</li>
+          <li>철거·목공·전기·배관·냉난방·마감·가구 9개 공종</li>
+          <li>부가세·예비비·별도 비용 체크포인트</li>
+        </ul>
+        <div class="share-row">
+          <button type="button" class="btn btn-ghost btn-sm" data-share>이 계산기 공유하기</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-copy-url>링크 복사</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="ad-slot" id="ad-slot-top" data-ad-slot="ad-slot-top" hidden>
+        <!-- AdSense 반응형 광고 코드를 여기에 넣으세요.
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <span class="ad-label">광고</span>
+      </div>
+    </div>
+
+    <section class="section calc-section" id="calculator">
+      <div class="wrap calc-grid">
+        <form class="panel input-panel" id="calc-form" novalidate autocomplete="off">
+          <div class="panel-head">
+            <span class="step-tag">STEP 1</span>
+            <h2>업종·면적·등급 입력</h2>
+            <p>업종과 평수만 넣으면 공종별 예상 견적과 공정 기간을 바로 보여 드립니다.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">01</span><label for="btype">업종</label></div>
+            <div class="select-wrap">
+              <select id="btype" name="btype">
+                <option value="cafe" selected>카페·베이커리</option>
+                <option value="restaurant">음식점·주점</option>
+                <option value="office">사무실·오피스</option>
+                <option value="clinic">의원·한의원·클리닉</option>
+              </select>
+            </div>
+            <p class="hint">업종별로 주방·급배기, 의료 설비, 가벽 등 기본 공종 비중이 다르게 반영됩니다.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">02</span><label for="areaPyeong">면적</label><span class="tag-optional">평 ↔ ㎡ 자동 환산</span></div>
+            <div class="area-box">
+              <div class="area-input">
+                <label class="sr-only" for="areaPyeong">평</label>
+                <div class="input-with-unit">
+                  <input id="areaPyeong" name="areaPyeong" type="number" inputmode="decimal" min="1" max="1000" step="0.5" value="30">
+                  <span>평</span>
+                </div>
+              </div>
+              <button type="button" class="swap-btn" id="areaSwap" aria-label="㎡와 평 입력 기준 바꾸기" title="㎡ ↔ 평">⇄</button>
+              <div class="area-input">
+                <label class="sr-only" for="areaM2">㎡</label>
+                <div class="input-with-unit">
+                  <input id="areaM2" name="areaM2" type="number" inputmode="decimal" min="1" max="3300" step="1" value="99.2">
+                  <span>㎡</span>
+                </div>
+              </div>
+            </div>
+            <div class="chips" id="areaChips" role="group" aria-label="면적 빠른 선택">
+              <button type="button" data-area="5">5평</button>
+              <button type="button" data-area="10">10평</button>
+              <button type="button" data-area="15">15평</button>
+              <button type="button" data-area="20">20평</button>
+              <button type="button" data-area="30">30평</button>
+              <button type="button" data-area="40">40평</button>
+              <button type="button" data-area="50">50평</button>
+              <button type="button" data-area="80">80평</button>
+              <button type="button" data-area="100">100평</button>
+              <button type="button" data-area="150">150평</button>
+            </div>
+            <p class="hint">1평 = 3.3058㎡. 계약 면적이 아니라 실제 시공 면적을 입력하세요.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">03</span><label>마감 등급</label></div>
+            <div class="segmented" role="radiogroup" aria-label="마감 등급">
+              <label><input type="radio" name="grade" value="basic"><span>기본 (경제형)</span></label>
+              <label><input type="radio" name="grade" value="standard" checked><span>표준 (실속형)</span></label>
+              <label><input type="radio" name="grade" value="premium"><span>고급 (프리미엄)</span></label>
+            </div>
+            <p class="hint">기본은 기존 시설 활용·보급 자재, 표준은 일반 상업공간 실무 수준, 고급은 원목·특수 마감·조명 연출 등입니다.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">04</span><label>공사 범위</label></div>
+            <div style="display:grid;gap:8px">
+              <label class="check-line">
+                <input type="checkbox" id="demo" name="demo" checked>
+                <span><strong>철거·폐기물 반출 포함</strong><small>기존 마감·집기 철거와 폐기물 처리비를 포함합니다(전체의 6%).</small></span>
+              </label>
+              <label class="check-line">
+                <input type="checkbox" id="hvac" name="hvac" checked>
+                <span><strong>냉난방·환기 신설 포함</strong><small>체크 해제 시 기존 설비를 활용하는 것으로 보고 냉난방 비중을 60% 줄입니다.</small></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="resetBtn">초기화</button>
+            <button type="button" class="btn btn-primary" id="copyBtn">결과 복사</button>
+            <button type="button" class="btn btn-ghost" id="printBtn">인쇄 / PDF</button>
+          </div>
+          <p class="privacy-note">입력한 값은 서버로 전송되지 않으며, 이 브라우저 안에서만 계산됩니다.</p>
+        </form>
+
+        <section class="result-panel" id="result-panel" aria-live="polite" aria-atomic="false">
+          <div id="result-root"><!-- app.js가 렌더링 --></div>
+        </section>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="ad-slot" id="ad-slot-mid" data-ad-slot="ad-slot-mid" hidden>
+        <!-- AdSense 반응형 광고 코드를 여기에 넣으세요.
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <span class="ad-label">광고</span>
+      </div>
+    </div>
+
+    <section class="section kit-section" id="kit">
+      <div class="wrap">
+        <div class="kit-card">
+          <div class="kit-copy">
+            <p class="eyebrow eyebrow-light"><span class="dot"></span> 상권리서치랩 B2B 실무 키트</p>
+            <h2>평당 견적 다음은, <em>공정표·기성 정산·발주</em>까지 엑셀로 정리하세요</h2>
+            <p>이 계산기는 예산 감만 잡아 주는 무료 도구입니다. 실제 계약·시공 관리를 위해서는 크몽 <strong>상권리서치랩</strong>의 <strong>상가/사무실 인테리어 자동견적/공정표/정산 엑셀 키트</strong>가 공종별 견적·간트 공정표·기성·잔금 정산·협력업체 발주표를 한 파일로 정리해 드립니다.</p>
+            <div class="kit-actions">
+              <a class="btn btn-light" href="https://kmong.com/gig/949763" target="_blank" rel="noopener">인테리어 자동견적·공정표·정산 엑셀 키트 (39,000원) <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-outline-light" href="https://kmong.com/@%EC%83%81%EA%B6%8C%EB%A6%AC%EC%84%9C%EC%B9%98%EB%9E%A9" target="_blank" rel="noopener">크몽 상권리서치랩 전체 상품 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="kit-list">
+            <article class="kit-item kit-item-featured">
+              <div class="kit-item-top">
+                <span class="kit-badge kit-badge-gold">실무 통합 키트</span>
+                <span class="kit-price">39,000원</span>
+              </div>
+              <h3>상가/사무실 인테리어 자동견적/공정표/정산 엑셀 키트</h3>
+              <p>8시트·수식 1,461개 엑셀 + 16쪽 PDF — 공종별 자동 견적서, 간트 공정표, 기성·잔금 정산표, 협력업체 발주표, 인허가 체크리스트.</p>
+              <a class="kit-link" href="https://kmong.com/gig/949763" target="_blank" rel="noopener">크몽에서 보기 →</a>
+            </article>
+            <article class="kit-item">
+              <div class="kit-item-top">
+                <span class="kit-badge">PDF + 엑셀</span>
+                <span class="kit-price">19,000원</span>
+              </div>
+              <h3>상가 용도변경·인테리어 건축법규 점검표</h3>
+              <p>18쪽 가이드북 + 8시트 셀프점검 엑셀 — 용도분류·부설주차장·정화조·편의시설·소방·D-60 타임라인.</p>
+              <a class="kit-link" href="https://kmong.com/gig/942441" target="_blank" rel="noopener">크몽에서 보기 →</a>
+            </article>
+          </div>
+        </div>
+        <p class="kit-foot">※ 계산 결과는 수도권·2026년 공개 시세를 바탕으로 한 예산 범위이며, 실제 견적은 현장 실측·설계·자재 선택에 따라 달라집니다. 키트 구성·가격은 크몽 상품 페이지 기준입니다.</p>
+      </div>
+    </section>
+
+
+    <section class="section" id="formula">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span> 계산 공식 · 원리</p>
+          <h2>평당 견적과 공정 기간은 이렇게 산출합니다</h2>
+          <p>인테리어 견적은 “평당 단가 × 평수 × 등급·면적 보정”으로 예산 범위를 잡고, 공종별 비중으로 내역을 나눠 확인하는 방식이 가장 투명합니다.</p>
+        </div>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <h3>① 기본 공사비 (공급가액)</h3>
+            <code>기본 공사비 = 업종·등급 평당 단가 × 평수 × 면적 보정 × 범위 보정
+면적 보정: 10평 미만 ×1.12 · 20평 미만 ×1.05 · 50평 이상 ×0.96 · 100평 이상 ×0.92
+범위 보정: 철거 제외 ×0.94 · 냉난방 기존 활용 시 해당 비중 60% 감액</code>
+            <p style="margin-top:8px;font-size:13px;color:var(--slate);line-height:1.65">소규모 매장은 평당 단가가 높고, 대형 매장은 평당 단가가 낮아지는 실무 특성을 반영했습니다.</p>
+          </div>
+          <div class="formula-card">
+            <h3>② 업종·등급별 평당 단가 (만원/평)</h3>
+            <code>카페·베이커리: 기본 150 · 표준 230 · 고급 330
+음식점·주점:   기본 130 · 표준 190 · 고급 260
+사무실·오피스: 기본  90 · 표준 130 · 고급 180
+의원·클리닉:   기본 200 · 표준 270 · 고급 360</code>
+            <p style="margin-top:8px;font-size:13px;color:var(--slate);line-height:1.65">2026년 수도권 공개 시세(카페 실제 창업 180~350만 원/평, 음식점 120~200만 원/평, 사무실 100~150만 원/평, 병원 180~300만 원/평)를 기준으로 등급을 나눈 값입니다.</p>
+          </div>
+          <div class="formula-card">
+            <h3>③ 공종별 내역 비중</h3>
+            <code>철거·폐기물 6% · 목공·경량벽체 20% · 전기·조명 15% · 수도·배관 10%
+냉난방·환기 14% · 도장·마감 9% · 바닥·타일 10% · 가구·집기·사인 11% · 현장관리 5%
+공종 금액 = 공사비 × 비중</code>
+            <p style="margin-top:8px;font-size:13px;color:var(--slate);line-height:1.65">견적서를 받을 때 총액만 보지 말고 이 9개 공종이 모두 들어 있는지 비교하세요. 빠진 항목이 나중에 추가 견적으로 바뀝니다.</p>
+          </div>
+          <div class="formula-card">
+            <h3>④ 부가가치세·예비비</h3>
+            <code>부가가치세 = 공급가액 × 10%
+총 투자예산 = 공급가액 + 부가세 (+ 예비비 10% 권장)</code>
+            <p style="margin-top:8px;font-size:13px;color:var(--slate);line-height:1.65">간판·외부 사인, 소방 설계·완비증명, 전기 증설(한전), 주방·의료 장비, 엘리베이터·주차 이용료, 폐기물 반출은 별도로 잡아야 합니다.</p>
+          </div>
+          <div class="formula-card">
+            <h3>⑤ 공정 기간</h3>
+            <code>기본 주수 = 업종 기본주수 + 평수 × 0.06주
+(카페 3.0 · 음식점 4.0 · 사무실 2.5 · 의원 4.5주)
++ 고급 등급 1.0주 · 철거 제외 −0.5주 · 냉난방 기존 활용 −0.5주
+표시 범위 = 산정 주수 ±1주 (영업일 기준, 주 5일)</code>
+            <p style="margin-top:8px;font-size:13px;color:var(--slate);line-height:1.65">실제 공사 기간은 25~40일(5~8주)이 일반적이며, 인허가(용도변경·소방)·자재 수급·건물 양중 제한에 따라 달라집니다. 공정표는 설계·준비 기간을 제외한 순공사 기간입니다.</p>
+          </div>
+          <div class="formula-card">
+            <h3>⑥ 견적서 검증 체크포인트</h3>
+            <code>1) 공종 누락 확인: 철거·폐기물 / 전기 증설 / 급배수 / 덕트·배기 / 소방
+2) 자재 브랜드·규격·등급이 적혀 있는지
+3) 추가 공사·변경 시 단가 기준이 계약서에 있는지
+4) 기성·잔금 지급 시점과 하자보수 보증 기간</code>
+            <p style="margin-top:8px;font-size:13px;color:var(--slate);line-height:1.65">같은 30평 카페도 업체·포함 범위에 따라 3,000만 원에서 1억 원 이상까지 차이가 납니다. 범위를 맞춰 비교하는 것이 핵심입니다.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section alt" id="basis">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span> 2026년 기준</p>
+          <h2>2026년 업종별 평당 비용·공정 기준표</h2>
+          <p>2026년 수도권 공개 시공 사례·업체 견적 기준을 바탕으로 정리한 참고 시세입니다. 실제 견적은 현장 실측과 자재 사양에 따라 달라집니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">2026년 상가·사무실 인테리어 평당 비용·공정 기준표</caption>
+            <thead>
+              <tr><th scope="col">업종</th><th scope="col">2026년 평당 공사비 시세(만원/평)</th><th scope="col">비용을 가르는 공정</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">카페·베이커리</th><td>180~350 (기본 150~230 · 고급 330+)</td><td>공조·급배수, 바 카운터, 디자인·조명</td></tr>
+              <tr><th scope="row">음식점·주점</th><td>120~260 (기본 130~190 · 고급 260+)</td><td>주방 설비, 덕트·배기, 가스·급배수</td></tr>
+              <tr><th scope="row">사무실·오피스</th><td>100~180 (기본 90~130 · 고급 180+)</td><td>가벽·목공, 전기·조명, 바닥</td></tr>
+              <tr><th scope="row">의원·한의원·클리닉</th><td>180~360 (기본 200~270 · 고급 360+)</td><td>의료 가스·전기·통신, 차폐·방수, 급배기</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap" style="margin-top:14px">
+          <table class="data-table">
+            <caption class="sr-only">인테리어 공종별 비중과 별도 비용</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">기준</th><th scope="col">확인 사항</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">공종별 비중(표준)</th><td>철거 6% · 목공 20% · 전기 15% · 배관 10% · 냉난방 14% · 도장 9% · 바닥 10% · 가구 11% · 관리 5%</td><td>견적서 항목별 금액과 비교</td></tr>
+              <tr><th scope="row">부가가치세</th><td>공급가액의 <strong>10%</strong> 별도</td><td>견적서에 “VAT 별도” 표기</td></tr>
+              <tr><th scope="row">표시광고법·약관</th><td>총 공사비·공사 기간·하자보수 기간을 계약서에 명시(2026년 공정거래위원회 표준약관 기준)</td><td>추가 공사 단가 기준 사전 합의</td></tr>
+              <tr><th scope="row">실내건축 인허가</th><td>상가 용도변경·대수선(내력벽 철거 등) 시 건축법 제19조·제11조 신고·허가</td><td>건축물대장 용도 확인 후 착공</td></tr>
+              <tr><th scope="row">소방·다중이용업소</th><td>휴게·일반음식점 영업장 100㎡ 이상(지하 66㎡)은 다중이용업소 → 완비증명</td><td>영업신고 전 소방서 확인</td></tr>
+              <tr><th scope="row">전기 증설</th><td>계약전력 초과 사용 시 한전 증설 공사 별도(150~600만 원)</td><td>오븐·머신·냉난방 동시 사용</td></tr>
+              <tr><th scope="row">건설폐기물</th><td>철거 폐기물 처리비 별도 또는 포함(평당 10~30만 원)</td><td>“철거 포함”이라도 반출·처리비 확인</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rules-grid">
+          <div class="rule-card"><h3>평당 단가의 함정</h3><p>광고 단가는 기본 공사만 포함한 경우가 많습니다. 철거·닥트·간판·주방 설비·전기 증설을 더하면 총액이 1.5~2배가 되기도 합니다.</p></div>
+          <div class="rule-card"><h3>10평 이하는 일괄 견적</h3><p>소형 매장은 공정 고정비 때문에 평당 단가가 크게 올라갑니다. 10평 이하는 1,500~2,500만 원 일괄 견적이 흔합니다.</p></div>
+          <div class="rule-card"><h3>예비비 10% 확보</h3><p>철거 후 누수·배관·구조 문제가 나오는 경우가 많습니다. 총예산의 10% 이상을 예비비로 남겨 두세요.</p></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section alt" id="faq">
+      <div class="wrap narrower">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span> 자주 묻는 질문</p>
+          <h2>인테리어 견적·공정 기간 FAQ</h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>카페 30평 인테리어 비용은 얼마 정도인가요?</summary>
+            <div class="faq-body"><p>2026년 수도권 실무 시세로 카페는 평당 <strong>180~350만 원</strong> 범위가 흔합니다. 30평이면 표준 등급 기준 공급가액 약 <strong>6,000만~7,500만 원</strong>(평당 200~250만 원), 부가세 별도입니다. 여기에 간판·외부 사인(300~800만 원), 주방·제빵 장비, 소방·전기 증설이 별도로 붙습니다. 위 계산기에서 등급과 철거·냉난방 범위를 조정해 보세요.</p></div>
+          </details>
+          <details>
+            <summary>평당 단가가 업체마다 차이가 큰 이유는 무엇인가요?</summary>
+            <div class="faq-body"><p>같은 “평당 150만 원”이라도 <strong>포함 범위</strong>가 다르기 때문입니다. 철거·폐기물 반출, 덕트·배기, 주방 설비, 간판·사인물, 전기 증설, 냉난방, 소방 설비가 포함인지 별도인지에 따라 총액이 1.5~2배까지 벌어집니다. 견적서는 총액보다 <strong>공종별 내역과 자재 규격</strong>을 비교하셔야 합니다.</p></div>
+          </details>
+          <details>
+            <summary>공사 기간은 보통 얼마나 걸리나요?</summary>
+            <div class="faq-body"><p>상업공간 인테리어는 보통 <strong>25~40일(5~8주)</strong>입니다. 20평 카페는 약 4~5주, 30평 음식점은 6~7주, 90평 이상은 8~10주가 일반적입니다. 여기에 설계·견적·인허가(용도변경·소방 완비증명) 기간이 2~6주 추가됩니다. 개업일에서 역산해 공정표를 잡으세요.</p></div>
+          </details>
+          <details>
+            <summary>철거비와 폐기물 처리비는 얼마나 들까요?</summary>
+            <div class="faq-body"><p>철거는 평당 <strong>10~30만 원</strong> 수준이며, 20평이면 200~600만 원입니다. “철거 포함” 견적이라도 건설폐기물 반출·처리비가 빠진 경우가 많으므로 견적서에 <strong>폐기물 처리비 포함 여부</strong>를 반드시 확인하세요. 기존 시설(급배수·전기·덕트)을 재사용하면 공사비를 크게 줄일 수 있습니다.</p></div>
+          </details>
+          <details>
+            <summary>간판·소방·전기 증설도 계산기에 포함되나요?</summary>
+            <div class="faq-body"><p>아니요. 이 계산기는 <strong>내부 인테리어 공사</strong> 기준입니다. 외부 간판·파사드(300~800만 원), 소방 설계·완비증명, 한전 전기 증설(150~600만 원), 가스 공사, 주방·의료 장비, 엘리베이터·주차 이용료는 별도입니다. 특히 음식점은 덕트·배기와 소방이 총액을 크게 바꿉니다.</p></div>
+          </details>
+          <details>
+            <summary>의원·한의원 인테리어는 왜 비싼가요?</summary>
+            <div class="faq-body"><p>의료 가스·배관, 고용량 전기·통신 설비, X-ray·차폐실, 방수·급배기, 위생 마감 등 일반 상가보다 설비 비중이 큽니다. 2026년 시세로 평당 <strong>180~300만 원</strong> 수준이며, 인허가(의료기관 개설·소방) 일정도 함께 고려해야 합니다.</p></div>
+          </details>
+          <details>
+            <summary>계산 결과만으로 업체와 계약해도 되나요?</summary>
+            <div class="faq-body"><p>이 계산기는 예산 범위를 잡기 위한 <strong>참고용 시뮬레이션</strong>입니다. 실제 견적은 현장 실측, 기존 시설 상태, 건물 관리 규정, 자재 선택, 인허가 조건에 따라 달라집니다. 최소 2~3곳에서 같은 공종 범위로 상세 견적을 받아 비교하고, 계약서에 공사 범위·기간·추가 공사 단가·하자보수 기간을 명시하세요.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div class="footer-brand">
+          <strong>상권리서치랩 계산기 허브</strong>
+          <p>건축·상가·세무·금융 숫자를 계약 전에 먼저 확인하는 무료 웹 계산기 모음입니다. 모든 계산은 브라우저 안에서만 실행되며 입력값은 서버로 전송되지 않습니다.</p>
+          <div class="footer-legal">
+            <a href="../about.html">사이트 소개</a>
+            <a href="../privacy.html">개인정보처리방침</a>
+            <a href="../contact.html">문의 안내</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>무료 계산기</h4>
+          <a href="../commercial-yield-calculator/">상가·오피스텔 임대수익률 & DSCR 계산기</a>
+          <a href="../real-estate-tax-calculator/">부동산 취득세·중개보수·등기비용 통합 계산기</a>
+          <a href="../interior-quote-calculator/">상가·사무실 인테리어 평당 견적 & 공정 기간 계산기</a>
+          <a href="../dsr-loan-calculator/">대출 DSR & 원리금균등·원금균등 상환 비교 계산기</a>
+          <a href="../severance-salary-calculator/">2026 연봉 실수령액 & 퇴직금 자동 계산기</a>
+          <a href="../building-use-calculator/">상가 용도변경·주차대수·인허가 3초 자가진단기</a>
+        </div>
+        <div class="footer-col">
+          <h4>실무 자료</h4>
+          <a href="https://kmong.com/@%EC%83%81%EA%B6%8C%EB%A6%AC%EC%84%9C%EC%B9%98%EB%9E%A9" target="_blank" rel="noopener">크몽 상권리서치랩 프로필 ↗</a>
+          <a href="https://kmong.com/gig/949763" target="_blank" rel="noopener">인테리어 자동견적·공정표 엑셀 키트 ↗</a>
+          <a href="https://kmong.com/gig/942441" target="_blank" rel="noopener">상가 용도변경·법규 점검표 ↗</a>
+          <a href="https://kmong.com/gig/920576" target="_blank" rel="noopener">용도변경 법규 사전검토 리포트 ↗</a>
+        </div>
+      </div>
+      <p class="disclaimer"><strong>면책 안내</strong> — 본 사이트의 계산 결과는 2026년 12월 현행 법령·공개 요율을 바탕으로 한 일반적인 추정치이며, 세무·법률·대출·투자 자문이 아닙니다. 개별 사실관계, 지자체 조례, 금융회사 심사, 전세·임대차 계약 조건에 따라 실제 금액과 결과가 달라질 수 있습니다. 계약·신고·대출 실행 전에는 반드시 세무사·법무사·건축사·금융기관 등 전문가와 관할 기관에 확인하시기 바랍니다.</p>
+      <div class="footer-bottom">
+        <span>© 2026 상권리서치랩 · 상권리서치랩 계산기 허브</span>
+        <span>무료 · 회원가입 없음 · 입력값 서버 미전송</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/common.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
