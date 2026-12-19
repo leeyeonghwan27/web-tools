@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>부동산 취득세·중개보수(복비)·등기비용 통합 계산기 (2026) | 상권리서치랩</title>
+  <meta name="description" content="2026년 지방세법 기준 주택·상가·오피스텔·토지 취득세(1~3%, 8%·12% 중과, 4.6%, 생애최초 감면), 주택 중개보수 상한요율·한도액, 국민주택채권·등기비용을 한 번에 계산합니다.">
+  <meta name="keywords" content="취득세 계산기, 취득세율 2026, 부동산 중개보수 계산기, 복비 계산, 등기비용 계산, 국민주택채권, 생애최초 취득세 감면, 오피스텔 취득세">
+  <meta name="author" content="상권리서치랩">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0B1F3A">
+  <link rel="canonical" href="https://leeyeonghwan27.github.io/web-tools/real-estate-tax-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="상권리서치랩 계산기 허브">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="부동산 취득세·중개보수(복비)·등기비용 통합 계산기 (2026) | 상권리서치랩">
+  <meta property="og:description" content="2026년 지방세법 기준 주택·상가·오피스텔·토지 취득세(1~3%, 8%·12% 중과, 4.6%, 생애최초 감면), 주택 중개보수 상한요율·한도액, 국민주택채권·등기비용을 한 번에 계산합니다.">
+  <meta property="og:url" content="https://leeyeonghwan27.github.io/web-tools/real-estate-tax-calculator/">
+  <meta property="og:image" content="https://leeyeonghwan27.github.io/web-tools/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="부동산 취득세·중개보수(복비)·등기비용 통합 계산기 (2026) | 상권리서치랩">
+  <meta name="twitter:description" content="2026년 지방세법 기준 주택·상가·오피스텔·토지 취득세(1~3%, 8%·12% 중과, 4.6%, 생애최초 감면), 주택 중개보수 상한요율·한도액, 국민주택채권·등기비용을 한 번에 계산합니다.">
+  <meta name="twitter:image" content="https://leeyeonghwan27.github.io/web-tools/assets/og-image.png">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+
+  <!-- ================= Google AdSense (게시자 승인 후 활성화) =================
+    1) 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 본인 게시자 ID로 교체
+    2) assets/common.js 상단 SITE.adsEnabled = true 로 변경
+    3) 각 페이지의 .ad-slot 안 AdSense <ins> 코드에 data-ad-slot 값 입력
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  ========================================================================= -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "부동산 취득세·중개보수·등기비용 통합 계산기",
+  "url": "https://leeyeonghwan27.github.io/web-tools/real-estate-tax-calculator/",
+  "description": "2026년 지방세법 기준 주택·상가·오피스텔·토지 취득세, 다주택 중과, 생애최초 감면, 중개보수 법정 상한, 국민주택채권과 등기비용을 한 번에 계산하는 무료 웹 계산기.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (Web)",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "상권리서치랩"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026년 주택 취득세율은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1주택(또는 비조정대상지역 2주택)은 취득가액 6억 원 이하 1%, 6억 원 초과 9억 원 이하 (취득가액 × 2 ÷ 3억 − 3)%, 9억 원 초과 3%입니다. 여기에 지방교육세가 취득세율의 10% 붙고, 전용면적 85㎡ 초과 주택은 농어촌특별세 0.2%가 추가됩니다. 예를 들어 7억 원 아파트(85㎡ 이하)는 취득세 1,166.7만 원 + 지방교육세 116.7만 원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "다주택자 중과세율은 2026년에도 그대로인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 조정대상지역 2주택과 비조정대상지역 3주택은 8%, 조정대상지역 3주택 이상과 비조정대상지역 4주택 이상, 법인은 12%입니다(지방교육세 0.4% 별도, 85㎡ 초과 주택 농특세 0.6~1.0%). 일시적 2주택은 3년 내 종전 주택을 처분하면 1주택 세율을 적용받습니다. 조정대상지역은 2025년 10월 16일부터 서울 25개 구 전역 등으로 확대되었습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "상가·오피스텔 취득세는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "상가·업무용 오피스텔·토지는 취득세 4% + 지방교육세 0.4%로 4.6%입니다. 주거용 오피스텔은 주택으로 보아 1~3% 주택 세율(지방교육세 포함 1.1~3.3%)이 적용되고, 주택 수에도 합산됩니다. 다만 오피스텔의 주거용 인정 여부는 취득 당시 사용 용도와 전입신고 등 요건에 따라 달라질 수 있어 관할 지자체 확인이 필요합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "생애최초 주택 취득세 감면은 얼마나 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "본인과 배우자가 주택을 소유한 사실이 없고, 취득가액 12억 원 이하 주택을 2028년 12월 31일까지 유상취득하면 취득세 본세에서 일반 주택은 최대 200만 원, 전용 60㎡ 이하 소형 비아파트(수도권 6억·비수도권 3억 이하)나 인구감소지역 주택은 최대 300만 원을 감면합니다. 지방교육세는 감면 대상이 아니고, 자동 적용이 아니므로 신고 시 신청해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중개보수(복비) 상한은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주택은 공인중개사법 시행규칙 별표1에 따라 거래금액 구간별 상한요율(매매 0.4~0.7%, 임대차 0.3~0.6%)을 적용하고, 저가 구간은 한도액(25만 원·80만 원·20만 원·30만 원)을 적용합니다. 월세는 보증금 + 월세 × 100(합계 5천만 원 미만이면 월세 × 70)을 거래금액으로 봅니다. 이 금액은 매도인·매수인 각각에게 받을 수 있는 한쪽당 상한이며 실제 보수는 그 안에서 협의합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "등기비용에 국민주택채권은 왜 포함되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "부동산 소유권이전 등기를 할 때 시가표준액(매매가 아님) 구간별 매입률로 제1종 국민주택채권을 의무 매입해야 합니다. 보통 매입 즉시 매도하므로 매입금액 × 할인율(약 13%대)만큼이 실제 부담이 됩니다. 여기에 등기신청수수료(전자 10,000원·e-form 15,000원)와 법무사 보수(VAT 별도)가 더해집니다. 대출을 받으면 근저당권 설정 등기 비용(등록면허세 0.2%+지방교육세 20%, 채권 1%)이 별도로 발생합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "취득세는 언제까지 내야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "취득세는 취득일부터 60일 이내에 부동산 소재지 시·군·구청에 신고·납부해야 합니다(상속 취득은 상속개시일이 속하는 달의 말일부터 6개월 이내). 기한 내 신고·납부하지 않으면 무신고 가산세 20%와 납부 지연 가산세가 붙습니다. 잔금일과 등기접수일 중 빠른 날을 취득일로 보는 경우가 많으니 계약 일정과 함께 확인하세요."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "계산기 허브",
+      "item": "https://leeyeonghwan27.github.io/web-tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "부동산 취득세·중개보수·등기비용 계산기",
+      "item": "https://leeyeonghwan27.github.io/web-tools/real-estate-tax-calculator/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">계산기로 바로가기</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="상권리서치랩 계산기 허브로 이동">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path d="M5 27V13.5L14 8l9 5.5V27" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M23 17l4 2.2V27h-4" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <rect x="11" y="17" width="3" height="3.2" rx=".6" fill="currentColor"/>
+            <rect x="16" y="17" width="3" height="3.2" rx=".6" fill="currentColor"/>
+            <path d="M13.5 27v-3.6h3V27" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>상권리서치랩 계산기</strong>
+          <small>by 상권리서치랩 · 무료</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="../index.html">계산기 허브</a>
+        <a href="#calculator">계산기</a>
+        <a href="#formula">계산 원리</a>
+        <a href="#basis">근거 법령</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="#kit">실무 키트</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <nav class="breadcrumb" aria-label="현재 위치">
+          <ol>
+            <li><a href="../index.html">계산기 허브</a></li>
+            <li aria-current="page">부동산 취득세·중개보수·등기비용 계산기</li>
+          </ol>
+        </nav>
+        <p class="eyebrow" style="margin-top:12px"><span class="dot"></span> 2026 지방세법 기준 · 무료 통합 계산</p>
+        <h1>부동산 취득세·중개보수·등기비용<br><em>한 번에</em> 계산하세요</h1>
+        <p class="lead">주택·상가·오피스텔·토지의 <strong>취득세(지방세법 2026)</strong>, 다주택 8%·12% 중과, 생애최초 감면, <strong>중개보수 법정 상한</strong>, 국민주택채권·법무사 보수 등 <strong>등기비용</strong>을 한 화면에서 계산합니다.</p>
+        <ul class="hero-facts" aria-label="반영 기준">
+          <li>지방세법 제11조·제13조의2 (2026 시행)</li>
+          <li>공인중개사법 시행규칙 별표1·별표2 상한요율</li>
+          <li>국민주택채권 매입률표(2025.8.26 개정) 반영</li>
+        </ul>
+        <div class="share-row">
+          <button type="button" class="btn btn-ghost btn-sm" data-share>이 계산기 공유하기</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-copy-url>링크 복사</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="ad-slot" id="ad-slot-top" data-ad-slot="ad-slot-top" hidden>
+        <!-- AdSense 반응형 광고 코드를 여기에 넣으세요.
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <span class="ad-label">광고</span>
+      </div>
+    </div>
+
+    <section class="section calc-section" id="calculator">
+      <div class="wrap calc-grid">
+        <form class="panel input-panel" id="calc-form" novalidate autocomplete="off">
+          <div class="panel-head">
+            <span class="step-tag">STEP 1</span>
+            <h2>취득·중개·등기 조건 입력</h2>
+            <p>금액은 <strong>만원</strong> 단위입니다. 취득세 → 중개보수 → 등기비용 순서로 한 번에 계산합니다.</p>
+          </div>
+
+          <p class="field-label" style="padding-top:0"><span class="num">A</span> 취득세</p>
+          <div class="field" style="border-top:0;padding-top:4px">
+            <div class="field-label"><span class="num">01</span><label for="ptype">물건 유형</label></div>
+            <div class="select-wrap">
+              <select id="ptype" name="ptype">
+                <option value="house" selected>주택 (아파트·빌라·단독주택)</option>
+                <option value="officetel_res">오피스텔 — 주거용</option>
+                <option value="commercial">상가·상업용 건물</option>
+                <option value="officetel_off">오피스텔 — 업무용</option>
+                <option value="land">토지</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">02</span><label for="cause">취득 원인</label></div>
+            <div class="select-wrap">
+              <select id="cause" name="cause">
+                <option value="purchase" selected>매매 (유상취득)</option>
+                <option value="gift">증여 (무상취득)</option>
+                <option value="inherit">상속</option>
+                <option value="new">신축·원시취득</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">03</span><label for="price">취득가액 (과세표준)</label></div>
+            <div class="input-with-unit">
+              <input id="price" name="price" type="number" inputmode="decimal" min="0" step="500" value="70000">
+              <span>만원</span>
+            </div>
+            <div class="chips" role="group" aria-label="취득가액 빠른 선택">
+              <button type="button" data-target="price" data-val="30000">3억</button>
+              <button type="button" data-target="price" data-val="50000">5억</button>
+              <button type="button" data-target="price" data-val="70000">7억</button>
+              <button type="button" data-target="price" data-val="90000">9억</button>
+              <button type="button" data-target="price" data-val="120000">12억</button>
+              <button type="button" data-target="price" data-val="150000">15억</button>
+            </div>
+            <p class="hint">매매는 실거래가, 증여·상속은 시가인정액(없으면 시가표준액), 신축은 사실상 취득가액이 과세표준입니다.</p>
+          </div>
+
+          <div class="field" id="houseFields">
+            <div class="field-label"><span class="num">04</span><label for="houseCount">취득 후 주택 수</label></div>
+            <div class="select-wrap">
+              <select id="houseCount" name="houseCount">
+                <option value="1" selected>1주택 (무주택자 신규 취득 포함)</option>
+                <option value="2">2주택</option>
+                <option value="3">3주택</option>
+                <option value="4">4주택 이상 · 법인</option>
+              </select>
+            </div>
+            <div class="segmented" role="radiogroup" aria-label="지역 구분" style="margin-top:8px">
+              <label><input type="radio" name="region" value="adjust"><span>조정대상지역</span></label>
+              <label><input type="radio" name="region" value="nonadjust" checked><span>비조정대상지역</span></label>
+            </div>
+            <p class="hint">조정대상지역(2025.10.16~): 서울 25개 구 전역, 과천·광명·성남(분당·수정·중원)·수원(영통·장안·팔달)·안양(동안)·용인(수지)·의왕·하남. 지정 현황은 취득일 기준입니다.</p>
+            <div style="margin-top:10px;display:grid;gap:8px">
+              <label class="check-line">
+                <input type="checkbox" id="over85" name="over85">
+                <span><strong>전용면적 85㎡ 초과 주택입니다</strong><small>85㎡ 초과 주택은 농어촌특별세 0.2%(중과 시 0.6~1.0%)가 추가됩니다.</small></span>
+              </label>
+              <label class="check-line">
+                <input type="checkbox" id="firstTime" name="firstTime">
+                <span><strong>생애최초 주택 취득 (12억 원 이하·무주택)</strong><small>일반 주택 200만 원 한도(소형 비아파트·인구감소지역 300만 원)로 취득세를 감면합니다.</small></span>
+              </label>
+            </div>
+          </div>
+
+          <p class="field-label" style="border-top:1px solid var(--line);padding-top:16px"><span class="num">B</span> 중개보수 (복비)</p>
+          <div class="field" style="border-top:0;padding-top:4px">
+            <div class="field-label"><span class="num">05</span><label for="brokerTarget">중개 대상·거래</label></div>
+            <div class="select-wrap">
+              <select id="brokerTarget" name="brokerTarget">
+                <option value="house_sale" selected>주택 — 매매·교환</option>
+                <option value="house_lease">주택 — 임대차 (전세·월세)</option>
+                <option value="officetel_sale">주거용 오피스텔 — 매매</option>
+                <option value="officetel_lease">주거용 오피스텔 — 임대차</option>
+                <option value="other">그 외 (상가·토지·업무용 오피스텔) — 0.9% 이내 협의</option>
+              </select>
+            </div>
+            <div class="input-row" style="margin-top:8px">
+              <div class="input-with-unit">
+                <input id="brokerAmount" name="brokerAmount" type="number" inputmode="decimal" min="0" step="500" value="70000" aria-label="거래금액 또는 보증금">
+                <span>만원</span>
+              </div>
+              <div class="input-with-unit">
+                <input id="brokerMonthly" name="brokerMonthly" type="number" inputmode="decimal" min="0" step="5" value="0" aria-label="월세">
+                <span>월세</span>
+              </div>
+            </div>
+            <label class="check-line" style="margin-top:8px">
+              <input type="checkbox" id="syncPrice" checked>
+              <span><strong>매매 거래금액을 취득가액과 동일하게</strong><small>임대차(월세)는 아래 첫 칸에 보증금을 넣고 월세를 입력하세요. 월세 환산은 보증금 + 월세×100, 5천만 원 미만이면 ×70입니다.</small></span>
+            </label>
+          </div>
+
+          <p class="field-label" style="border-top:1px solid var(--line);padding-top:16px"><span class="num">C</span> 등기비용</p>
+          <div class="field" style="border-top:0;padding-top:4px">
+            <div class="field-label"><span class="num">06</span><label for="registryValue">시가표준액 (공시가격)</label><span class="tag-optional">국민주택채권 기준</span></div>
+            <div class="input-with-unit">
+              <input id="registryValue" name="registryValue" type="number" inputmode="decimal" min="0" step="500" value="49000">
+              <span>만원</span>
+            </div>
+            <p class="hint">보통 취득가액의 60~80% 수준입니다. 모르면 비워 두세요(0 입력 시 채권 비용 제외). 아파트는 공시가격, 토지는 개별공시지가×면적, 건물은 지방세 시가표준액입니다.</p>
+            <div class="segmented" role="radiogroup" aria-label="등기 지역 구분" style="margin-top:8px">
+              <label><input type="radio" name="regRegion" value="metro" checked><span>서울·광역시</span></label>
+              <label><input type="radio" name="regRegion" value="other"><span>그 밖의 지역</span></label>
+            </div>
+            <p class="hint">국민주택채권 할인 부담률은 2026년 12월 시세 약 13.3%를 가정했습니다(매일 변동, 즉시 매도 기준).</p>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="resetBtn">초기화</button>
+            <button type="button" class="btn btn-primary" id="copyBtn">결과 복사</button>
+            <button type="button" class="btn btn-ghost" id="printBtn">인쇄 / PDF</button>
+          </div>
+          <p class="privacy-note">입력한 값은 서버로 전송되지 않으며, 이 브라우저 안에서만 계산됩니다.</p>
+        </form>
+
+        <section class="result-panel" id="result-panel" aria-live="polite" aria-atomic="false">
+          <div id="result-root"><!-- app.js가 렌더링 --></div>
+        </section>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="ad-slot" id="ad-slot-mid" data-ad-slot="ad-slot-mid" hidden>
+        <!-- AdSense 반응형 광고 코드를 여기에 넣으세요.
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <span class="ad-label">광고</span>
+      </div>
+    </div>
+
+    <section class="section kit-section" id="kit">
+      <div class="wrap">
+        <div class="kit-card">
+          <div class="kit-copy">
+            <p class="eyebrow eyebrow-light"><span class="dot"></span> 상권리서치랩 실무 자료</p>
+            <h2>취득세 계산을 넘어, <em>계약·인테리어·인허가</em>까지 한 번에 점검하세요</h2>
+            <p>취득 비용을 확인했다면, 매장 인테리어·용도변경 준비도 함께 챙겨야 합니다. 크몽 <strong>상권리서치랩</strong>의 실무 키트로 예산·공정·법규를 놓치지 않고 준비하세요.</p>
+            <div class="kit-actions">
+              <a class="btn btn-light" href="https://kmong.com/@%EC%83%81%EA%B6%8C%EB%A6%AC%EC%84%9C%EC%B9%98%EB%9E%A9" target="_blank" rel="noopener">크몽 상권리서치랩 전체 상품 보기 <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-outline-light" href="https://kmong.com/gig/920576" target="_blank" rel="noopener">용도변경 건축법규 사전검토 리포트 (55,000원~) <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="kit-list">
+            <article class="kit-item kit-item-featured">
+              <div class="kit-item-top">
+                <span class="kit-badge kit-badge-gold">실무 통합 키트</span>
+                <span class="kit-price">39,000원</span>
+              </div>
+              <h3>상가 인테리어 공정표·자동 견적·법규 엑셀 키트</h3>
+              <p>공종별 자동 견적서, 간트 공정표, 기성·잔금 정산표, 협력업체 발주표, 인허가 체크리스트 + 실무 매뉴얼 PDF.</p>
+              <a class="kit-link" href="https://kmong.com/gig/949763" target="_blank" rel="noopener">크몽에서 보기 →</a>
+            </article>
+            <article class="kit-item">
+              <div class="kit-item-top">
+                <span class="kit-badge">PDF + 엑셀</span>
+                <span class="kit-price">19,000원</span>
+              </div>
+              <h3>상가 용도변경·인테리어 건축법규 점검표</h3>
+              <p>18쪽 가이드북 + 8시트 셀프점검 엑셀 — 용도분류·부설주차장·정화조·편의시설·소방·D-60 타임라인.</p>
+              <a class="kit-link" href="https://kmong.com/gig/942441" target="_blank" rel="noopener">크몽에서 보기 →</a>
+            </article>
+          </div>
+        </div>
+        <p class="kit-foot">※ 상권리서치랩은 건축사 날인·세움터 대관을 대행하지 않습니다. 각 상품의 구성과 가격은 크몽 상품 페이지 기준입니다.</p>
+      </div>
+    </section>
+
+
+    <section class="section" id="formula">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span> 계산 공식 · 원리</p>
+          <h2>취득세·중개보수·등기비용은 이렇게 계산합니다</h2>
+          <p>부동산 거래 부대비용은 세금(취득세 등), 중개보수, 등기 실비의 세 덩어리입니다. 계산 순서를 알면 견적서의 숫자를 직접 검증할 수 있습니다.</p>
+        </div>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <h3>① 취득세 — 주택 유상취득 1~3%</h3>
+            <code>6억 이하: 취득가액 × 1%
+6억 초과 ~ 9억 이하: (취득가액 × 2 ÷ 3억 − 3) × 1/100
+9억 초과: 취득가액 × 3%
+지방교육세 = 취득세율 × 50% × 20% (세율의 1/10)
+농어촌특별세 = 85㎡ 초과 주택 취득가액 × 0.2%</code>
+            <p style="margin-top:8px;font-size:13px;color:var(--slate);line-height:1.65">예: 7억 원이면 세율 (14÷3−3)=1.6667%, 취득세 1,166.7만 원 + 지방교육세 116.7만 원.</p>
+          </div>
+          <div class="formula-card">
+            <h3>② 취득세 — 다주택 중과 8%·12%</h3>
+            <code>조정대상지역 2주택 · 비조정 3주택: 취득가액 × 8%
+조정대상지역 3주택 이상 · 비조정 4주택 이상 · 법인: × 12%
+지방교육세 = 취득가액 × 0.4%
+농어촌특별세(85㎡ 초과) = 8% 구간 0.6% / 12% 구간 1.0%</code>
+            <p style="margin-top:8px;font-size:13px;color:var(--slate);line-height:1.65">중과는 표준세율 4%에 중과기준세율 2%의 200%~400%를 더한 세율입니다. 일시적 2주택 등 예외는 별도 요건 확인이 필요합니다.</p>
+          </div>
+          <div class="formula-card">
+            <h3>③ 취득세 — 그 밖의 물건·원인</h3>
+            <code>상가·업무용 오피스텔·토지 매매: 4% + 지방교육세 0.4% = 4.6%
+증여: 3.5% + 지방교육세 0.3% (+ 85㎡ 초과 주택 농특세 0.2%)
+상속·원시취득: 2.8% + 지방교육세 0.16% (+ 농특세 0.2%)
+생애최초 감면: 산출 취득세에서 max 200만 원(소형·인구감소지역 300만 원) 공제</code>
+            <p style="margin-top:8px;font-size:13px;color:var(--slate);line-height:1.65">생애최초 감면은 취득세 본세에서만 빼고 지방교육세는 감면 전 금액 기준입니다. 12억 이하·2028.12.31까지·유상거래가 요건입니다.</p>
+          </div>
+          <div class="formula-card">
+            <h3>④ 중개보수 상한 (한쪽당)</h3>
+            <code>중개보수 상한 = min(거래금액 × 상한요율, 한도액)
+주택 매매: 0.6%(한도 25만) · 0.5%(80만) · 0.4% · 0.5% · 0.6% · 0.7%
+주택 임대차: 0.5%(20만) · 0.4%(30만) · 0.3% · 0.4% · 0.5% · 0.6%
+주거용 오피스텔: 매매 0.5% · 임대차 0.4%
+그 외: 거래금액의 0.9% 이내 협의
+월세 거래금액 = 보증금 + 월세×100 (5천만 원 미만이면 월세×70)</code>
+            <p style="margin-top:8px;font-size:13px;color:var(--slate);line-height:1.65">중개보수는 매도인·매수인(임대인·임차인) 각각에게서 받을 수 있는 <strong>한쪽당 상한</strong>입니다. 부가가치세와 실비는 별도입니다.</p>
+          </div>
+          <div class="formula-card">
+            <h3>⑤ 등기비용 — 국민주택채권</h3>
+            <code>채권 매입액 = 시가표준액 × 매입률(구간별)
+(1만 원 미만 5천 원 이상 올림, 5천 원 미만 버림)
+실제 부담 = 매입액 × 할인율 (즉시 매도 가정, 2026.12 약 13.3%)
++ 등기신청수수료 15,000원 + 법무사 보수(VAT 별도)</code>
+            <p style="margin-top:8px;font-size:13px;color:var(--slate);line-height:1.65">주택 매매 서울·광역시는 시가표준액 2.6억~6억 구간 2.6%, 6억 이상 3.1%입니다. 공동명의면 지분별 시가표준액으로 구간을 다시 판정해 채권 부담이 줄 수 있습니다.</p>
+          </div>
+          <div class="formula-card">
+            <h3>⑥ 총 부대비용</h3>
+            <code>총 부대비용 = 취득세 본세(감면 후) + 지방교육세 + 농어촌특별세
+             + 중개보수(내 몫) + 등기비용 추정
+부대비용률(%) = 총 부대비용 ÷ 취득가액 × 100</code>
+            <p style="margin-top:8px;font-size:13px;color:var(--slate);line-height:1.65">등기비용에는 법무사 보수 추정(기본보수+부대업무+VAT), 등기신청수수료, 국민주택채권 할인 부담, 등기부등본 등을 포함했습니다. 대출 근저당 설정비는 별도입니다.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section alt" id="basis">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span> 2026년 기준</p>
+          <h2>2026년 취득세율·중개보수·등기 기준표</h2>
+          <p>취득세는 지방세법(2026.7.1 시행), 지방교육세·농어촌특별세, 중개보수는 공인중개사법 시행규칙, 채권은 주택도시기금법 시행령 별표 기준입니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">2026년 부동산 취득세율·중개보수·등기 기준표</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">2026년 기준</th><th scope="col">근거</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">주택 유상취득 1주택 (or 비조정 2주택)</th><td>6억 이하 <strong>1%</strong> · 6~9억 <strong>(취득가액×2÷3억−3)%</strong> · 9억 초과 <strong>3%</strong>. 지방교육세 취득세율의 1/10, 85㎡ 초과 농특세 0.2%</td><td>지방세법 제11조 제1항 제8호·제151조, 농어촌특별세법 제5조</td></tr>
+              <tr><th scope="row">다주택·법인 중과</th><td>조정대상지역 2주택·비조정 3주택 <strong>8%</strong>(지방교육세 0.4%) · 조정 3주택 이상·비조정 4주택 이상·법인 <strong>12%</strong>(지방교육세 0.4%)</td><td>지방세법 제13조의2</td></tr>
+              <tr><th scope="row">상가·업무용 오피스텔·토지(매매)</th><td>취득세 4% + 지방교육세 0.4% = <strong>4.6%</strong></td><td>지방세법 제11조 제1항 제7호·제151조</td></tr>
+              <tr><th scope="row">증여 / 상속 / 신축(원시취득)</th><td>증여 3.5%(+교육세 0.3%) · 상속·원시취득 2.8%(+교육세 0.16%) · 85㎡ 초과 주택 농특세 0.2% 별도</td><td>지방세법 제11조, 농어촌특별세법</td></tr>
+              <tr><th scope="row">생애최초 취득세 감면</th><td>취득가액 12억 이하·무주택·2028.12.31까지 → 일반 주택 <strong>200만 원</strong>, 소형 비아파트·인구감소지역 <strong>300만 원</strong> 한도로 취득세 본세 감면</td><td>지방세특례제한법 제36조의3</td></tr>
+              <tr><th scope="row">주택 중개보수 상한요율(한쪽당)</th><td>매매: 5천 미만 0.6%(25만) / 5천~2억 0.5%(80만) / 2억~9억 0.4% / 9~12억 0.5% / 12~15억 0.6% / 15억+ 0.7%<br>임대차: 5천 미만 0.5%(20만) / 5천~1억 0.4%(30만) / 1~6억 0.3% / 6~12억 0.4% / 12~15억 0.5% / 15억+ 0.6%</td><td>공인중개사법 시행규칙 제20조·별표1(2021.10.19 시행)</td></tr>
+              <tr><th scope="row">오피스텔·그 외 중개보수</th><td>주거용 오피스텔(요건 충족): 매매 0.5% · 임대차 0.4% (별표2) / 그 외(상가·토지 등): <strong>0.9% 이내 협의</strong></td><td>공인중개사법 시행규칙 제20조 제4항·별표2</td></tr>
+              <tr><th scope="row">국민주택채권 매입률(소유권이전)</th><td>주택 유상: 서울·광역시 1.3~3.1% / 그 밖 1.3~2.6% · 주택 외 건물: 0.8~2.0% · 토지: 2.0~5.0% · 무상취득: 1.4~4.2% (시가표준액 구간별)</td><td>주택도시기금법 시행령 제8조 별표(2025.8.26 개정)</td></tr>
+              <tr><th scope="row">등기 신청수수료·근저당 설정</th><td>소유권이전 등기신청수수료 전자 10,000원·e-form 15,000원·서면 18,000원. 근저당 설정 등록면허세 채권최고액의 0.2% + 지방교육세 20% + 채권 1%</td><td>등기사항증명서 등 수수료규칙, 지방세법 제28조</td></tr>
+              <tr><th scope="row">취득세 신고·납부 기한</th><td>취득일부터 <strong>60일 이내</strong> (상속은 6개월 이내, 상속개시일 현재 거주지 관할)</td><td>지방세법 제20조</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rules-grid">
+          <div class="rule-card"><h3>주택 수 산정에 포함되는 것</h3><p>세대 기준으로 배우자·미혼 30세 미만 자녀의 주택도 합산됩니다. 2020.8.12 이후 취득한 분양권·입주권, 주거용 오피스텔(재산세 주택분 과세)도 주택 수에 들어갑니다.</p></div>
+          <div class="rule-card"><h3>생애최초 감면은 신청해야 받습니다</h3><p>자동 적용이 아니므로 취득세 신고 시 감면 신청서를 제출해야 합니다. 취득 후 3년 내 매각·증여·임대 등으로 용도를 바꾸면 감면세액이 추징됩니다(배우자 증여 제외).</p></div>
+          <div class="rule-card"><h3>중개보수는 협의로 정합니다</h3><p>법정 요율은 상한입니다. 실제 보수는 상한 이내에서 중개의뢰인과 중개사가 협의해 정하고, 정해진 요율·한도액을 중개사무소에 게시해야 합니다. 부가세는 별도일 수 있습니다.</p></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section alt" id="faq">
+      <div class="wrap narrower">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span> 자주 묻는 질문</p>
+          <h2>취득세·중개보수·등기 FAQ</h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>2026년 주택 취득세율은 어떻게 되나요?</summary>
+            <div class="faq-body"><p>1주택(또는 비조정대상지역 2주택)은 취득가액 6억 원 이하 <strong>1%</strong>, 6억 원 초과 9억 원 이하 <strong>(취득가액 × 2 ÷ 3억 − 3)%</strong>, 9억 원 초과 <strong>3%</strong>입니다. 여기에 지방교육세가 취득세율의 10% 붙고, 전용면적 85㎡ 초과 주택은 농어촌특별세 0.2%가 추가됩니다. 예를 들어 7억 원 아파트(85㎡ 이하)는 취득세 1,166.7만 원 + 지방교육세 116.7만 원입니다.</p></div>
+          </details>
+          <details>
+            <summary>다주택자 중과세율은 2026년에도 그대로인가요?</summary>
+            <div class="faq-body"><p>네. 조정대상지역 2주택과 비조정대상지역 3주택은 <strong>8%</strong>, 조정대상지역 3주택 이상과 비조정대상지역 4주택 이상, 법인은 <strong>12%</strong>입니다(지방교육세 0.4% 별도, 85㎡ 초과 주택 농특세 0.6~1.0%). 일시적 2주택은 3년 내 종전 주택을 처분하면 1주택 세율을 적용받습니다. 조정대상지역은 2025년 10월 16일부터 서울 25개 구 전역 등으로 확대되었습니다.</p></div>
+          </details>
+          <details>
+            <summary>상가·오피스텔 취득세는 얼마인가요?</summary>
+            <div class="faq-body"><p>상가·업무용 오피스텔·토지는 취득세 4% + 지방교육세 0.4%로 <strong>4.6%</strong>입니다. 주거용 오피스텔은 주택으로 보아 1~3% 주택 세율(지방교육세 포함 1.1~3.3%)이 적용되고, 주택 수에도 합산됩니다. 다만 오피스텔의 주거용 인정 여부는 취득 당시 사용 용도와 전입신고 등 요건에 따라 달라질 수 있어 관할 지자체 확인이 필요합니다.</p></div>
+          </details>
+          <details>
+            <summary>생애최초 주택 취득세 감면은 얼마나 되나요?</summary>
+            <div class="faq-body"><p>본인과 배우자가 주택을 소유한 사실이 없고, 취득가액 12억 원 이하 주택을 2028년 12월 31일까지 유상취득하면 취득세 본세에서 <strong>일반 주택은 최대 200만 원</strong>, 전용 60㎡ 이하 소형 비아파트(수도권 6억·비수도권 3억 이하)나 인구감소지역 주택은 <strong>최대 300만 원</strong>을 감면합니다. 지방교육세는 감면 대상이 아니고, 자동 적용이 아니므로 신고 시 신청해야 합니다.</p></div>
+          </details>
+          <details>
+            <summary>중개보수(복비) 상한은 어떻게 계산하나요?</summary>
+            <div class="faq-body"><p>주택은 공인중개사법 시행규칙 별표1에 따라 거래금액 구간별 상한요율(매매 0.4~0.7%, 임대차 0.3~0.6%)을 적용하고, 저가 구간은 한도액(25만 원·80만 원·20만 원·30만 원)을 적용합니다. 월세는 <strong>보증금 + 월세 × 100</strong>(합계 5천만 원 미만이면 월세 × 70)을 거래금액으로 봅니다. 이 금액은 매도인·매수인 <strong>각각에게 받을 수 있는 한쪽당 상한</strong>이며 실제 보수는 그 안에서 협의합니다.</p></div>
+          </details>
+          <details>
+            <summary>등기비용에 국민주택채권은 왜 포함되나요?</summary>
+            <div class="faq-body"><p>부동산 소유권이전 등기를 할 때 시가표준액(매매가 아님) 구간별 매입률로 제1종 국민주택채권을 의무 매입해야 합니다. 보통 매입 즉시 매도하므로 <strong>매입금액 × 할인율(약 13%대)</strong>만큼이 실제 부담이 됩니다. 여기에 등기신청수수료(전자 10,000원·e-form 15,000원)와 법무사 보수(VAT 별도)가 더해집니다. 대출을 받으면 근저당권 설정 등기 비용(등록면허세 0.2%+지방교육세 20%, 채권 1%)이 별도로 발생합니다.</p></div>
+          </details>
+          <details>
+            <summary>취득세는 언제까지 내야 하나요?</summary>
+            <div class="faq-body"><p>취득세는 취득일부터 <strong>60일 이내</strong>에 부동산 소재지 시·군·구청에 신고·납부해야 합니다(상속 취득은 상속개시일이 속하는 달의 말일부터 6개월 이내). 기한 내 신고·납부하지 않으면 무신고 가산세 20%와 납부 지연 가산세가 붙습니다. 잔금일과 등기접수일 중 빠른 날을 취득일로 보는 경우가 많으니 계약 일정과 함께 확인하세요.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div class="footer-brand">
+          <strong>상권리서치랩 계산기 허브</strong>
+          <p>건축·상가·세무·금융 숫자를 계약 전에 먼저 확인하는 무료 웹 계산기 모음입니다. 모든 계산은 브라우저 안에서만 실행되며 입력값은 서버로 전송되지 않습니다.</p>
+          <div class="footer-legal">
+            <a href="../about.html">사이트 소개</a>
+            <a href="../privacy.html">개인정보처리방침</a>
+            <a href="../contact.html">문의 안내</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>무료 계산기</h4>
+          <a href="../commercial-yield-calculator/">상가·오피스텔 임대수익률 & DSCR 계산기</a>
+          <a href="../real-estate-tax-calculator/">부동산 취득세·중개보수·등기비용 통합 계산기</a>
+          <a href="../interior-quote-calculator/">상가·사무실 인테리어 평당 견적 & 공정 기간 계산기</a>
+          <a href="../dsr-loan-calculator/">대출 DSR & 원리금균등·원금균등 상환 비교 계산기</a>
+          <a href="../severance-salary-calculator/">2026 연봉 실수령액 & 퇴직금 자동 계산기</a>
+          <a href="../building-use-calculator/">상가 용도변경·주차대수·인허가 3초 자가진단기</a>
+        </div>
+        <div class="footer-col">
+          <h4>실무 자료</h4>
+          <a href="https://kmong.com/@%EC%83%81%EA%B6%8C%EB%A6%AC%EC%84%9C%EC%B9%98%EB%9E%A9" target="_blank" rel="noopener">크몽 상권리서치랩 프로필 ↗</a>
+          <a href="https://kmong.com/gig/949763" target="_blank" rel="noopener">인테리어 자동견적·공정표 엑셀 키트 ↗</a>
+          <a href="https://kmong.com/gig/942441" target="_blank" rel="noopener">상가 용도변경·법규 점검표 ↗</a>
+          <a href="https://kmong.com/gig/920576" target="_blank" rel="noopener">용도변경 법규 사전검토 리포트 ↗</a>
+        </div>
+      </div>
+      <p class="disclaimer"><strong>면책 안내</strong> — 본 사이트의 계산 결과는 2026년 12월 현행 법령·공개 요율을 바탕으로 한 일반적인 추정치이며, 세무·법률·대출·투자 자문이 아닙니다. 개별 사실관계, 지자체 조례, 금융회사 심사, 전세·임대차 계약 조건에 따라 실제 금액과 결과가 달라질 수 있습니다. 계약·신고·대출 실행 전에는 반드시 세무사·법무사·건축사·금융기관 등 전문가와 관할 기관에 확인하시기 바랍니다.</p>
+      <div class="footer-bottom">
+        <span>© 2026 상권리서치랩 · 상권리서치랩 계산기 허브</span>
+        <span>무료 · 회원가입 없음 · 입력값 서버 미전송</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/common.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
