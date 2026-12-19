@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leeyeonghwan27.github.io/web-tools/building-use-calculator/sitemap.xml
