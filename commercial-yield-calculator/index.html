@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>상가·오피스텔 임대수익률 & DSCR 계산기 (2026 무료) | 상권리서치랩</title>
+  <meta name="description" content="상가·오피스텔 매매가, 보증금, 월세, 운영비, 대출 조건을 입력하면 표면·실질·자기자본 임대수익률과 월 현금흐름, DSCR, 손익분기 공실률, 상가 임대차보호법 환산보증금까지 무료로 계산합니다.">
+  <meta name="keywords" content="상가 수익률 계산기, 임대수익률 계산, 상가 DSCR, 오피스텔 수익률, 상가 대출 레버리지, 상가 월세 수익률, 환산보증금 계산">
+  <meta name="author" content="상권리서치랩">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0B1F3A">
+  <link rel="canonical" href="https://leeyeonghwan27.github.io/web-tools/commercial-yield-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="상권리서치랩 계산기 허브">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="상가·오피스텔 임대수익률 & DSCR 계산기 (2026 무료) | 상권리서치랩">
+  <meta property="og:description" content="상가·오피스텔 매매가, 보증금, 월세, 운영비, 대출 조건을 입력하면 표면·실질·자기자본 임대수익률과 월 현금흐름, DSCR, 손익분기 공실률, 상가 임대차보호법 환산보증금까지 무료로 계산합니다.">
+  <meta property="og:url" content="https://leeyeonghwan27.github.io/web-tools/commercial-yield-calculator/">
+  <meta property="og:image" content="https://leeyeonghwan27.github.io/web-tools/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="상가·오피스텔 임대수익률 & DSCR 계산기 (2026 무료) | 상권리서치랩">
+  <meta name="twitter:description" content="상가·오피스텔 매매가, 보증금, 월세, 운영비, 대출 조건을 입력하면 표면·실질·자기자본 임대수익률과 월 현금흐름, DSCR, 손익분기 공실률, 상가 임대차보호법 환산보증금까지 무료로 계산합니다.">
+  <meta name="twitter:image" content="https://leeyeonghwan27.github.io/web-tools/assets/og-image.png">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+
+  <!-- ================= Google AdSense (게시자 승인 후 활성화) =================
+    1) 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 본인 게시자 ID로 교체
+    2) assets/common.js 상단 SITE.adsEnabled = true 로 변경
+    3) 각 페이지의 .ad-slot 안 AdSense <ins> 코드에 data-ad-slot 값 입력
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  ========================================================================= -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "상가·오피스텔 임대수익률 & 대출 레버리지(DSCR) 계산기",
+  "url": "https://leeyeonghwan27.github.io/web-tools/commercial-yield-calculator/",
+  "description": "상가·오피스텔의 매매가, 보증금, 월세, 운영비, 대출 조건을 입력해 표면·실질·자기자본 임대수익률, 월 현금흐름, DSCR, 손익분기 공실률, 환산보증금을 계산하는 무료 웹 계산기.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (Web)",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "상권리서치랩"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "표면 임대수익률과 실질 수익률은 뭐가 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "표면(총) 임대수익률은 연 임대료를 매매가로 나눈 값으로, 계산이 간단하지만 공실·운영비·취득 부대비용을 반영하지 않습니다. 실질(순) 수익률은 공실과 운영비를 뺀 순영업소득(NOI)을 취득세·부대비용을 포함한 총투자원가로 나눈 값입니다. 실제 계약 판단에는 실질 수익률과 대출 이자를 반영한 자기자본수익률을 함께 보셔야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "DSCR이 1.0이면 어떤 의미인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DSCR(원리금상환비율)은 NOI를 연간 원리금 상환액으로 나눈 값입니다. 1.0이면 임대수익으로 원리금을 딱 맞게 갚는 수준으로, 공실이나 금리 인상이 조금만 생겨도 자기자본을 투입해야 합니다. 실무에서는 1.2~1.5 이상을 안전권으로 보는 경우가 많지만, 금융기관·상품별 심사 기준은 다릅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "상가 월세는 부가가치세를 포함해서 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 부가가치세는 임대인이 사업자로서 세무서에 납부하는 세금이므로 임대수익률 계산에는 부가세를 뺀 공급가액을 사용합니다. 계약서상 월세가 “부가세 포함” 금액이면 1.1로 나눈 공급가액을 입력하세요. 간이과세자·면세 사업장 여부에 따라 실제 세 부담은 달라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "취득세율은 상가와 오피스텔이 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "상가·업무용 오피스텔·사무실은 취득세 4%에 지방교육세 0.4%를 더해 4.6%입니다. 주거용 오피스텔(취득 당시 주거용으로 사용)은 주택으로 보아 1~3%(6억 이하 1%, 6~9억 1~3% 누진, 9억 초과 3%)에 지방교육세 10%가 붙고, 주택 수에도 합산됩니다. 주거용 오피스텔은 취득 후 60일 내 전입신고 등 요건을 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "상가 임대차보호법 환산보증금이란 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "보증금과 월세를 하나의 금액으로 환산한 값으로 보증금 + 월차임 × 100입니다(부가세·관리비 제외). 서울 9억 원, 수도권 과밀억제권역·부산 6억 9천만 원, 광역시·세종 등 5억 4천만 원, 그 밖의 지역 3억 7천만 원 이하면 임대차보호법이 전부 적용됩니다. 넘으면 5% 증액 상한·확정일자 우선변제 등은 빠지고 대항력·갱신요구권·권리금 보호 등만 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대출을 많이 받으면 수익률이 높아지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 실질 수익률이 대출금리보다 높을 때만 레버리지가 자기자본수익률을 끌어올립니다. 반대로 대출금리가 수익률보다 높으면 이자가 임대수익을 갉아먹고, 공실·금리 인상 시 DSCR이 1.0 아래로 떨어질 수 있습니다. 대출금리를 1%p·2%p 올린 경우와 공실이 늘어난 경우를 반드시 스트레스 테스트하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "계산 결과만 믿고 계약해도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 입력값을 바탕으로 한 참고용 추정입니다. 실제 상가의 공실률·임대료 시세, 권리금, 철거·원상복구 비용, 재산세 과세표준, 관리비 정산 방식, 대출 심사 조건에 따라 결과가 달라집니다. 계약 전 등기부등본·건축물대장·임대차계약서와 현장 상권을 확인하고, 필요하면 공인중개사·세무사·건축사에게 상담하세요."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "계산기 허브",
+      "item": "https://leeyeonghwan27.github.io/web-tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "상가·오피스텔 임대수익률 & DSCR 계산기",
+      "item": "https://leeyeonghwan27.github.io/web-tools/commercial-yield-calculator/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">계산기로 바로가기</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="상권리서치랩 계산기 허브로 이동">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path d="M5 27V13.5L14 8l9 5.5V27" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M23 17l4 2.2V27h-4" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <rect x="11" y="17" width="3" height="3.2" rx=".6" fill="currentColor"/>
+            <rect x="16" y="17" width="3" height="3.2" rx=".6" fill="currentColor"/>
+            <path d="M13.5 27v-3.6h3V27" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>상권리서치랩 계산기</strong>
+          <small>by 상권리서치랩 · 무료</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="../index.html">계산기 허브</a>
+        <a href="#calculator">계산기</a>
+        <a href="#formula">계산 원리</a>
+        <a href="#basis">근거 법령</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="#kit">실무 키트</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <nav class="breadcrumb" aria-label="현재 위치">
+          <ol>
+            <li><a href="../index.html">계산기 허브</a></li>
+            <li aria-current="page">상가·오피스텔 임대수익률 & DSCR 계산기</li>
+          </ol>
+        </nav>
+        <p class="eyebrow" style="margin-top:12px"><span class="dot"></span> 상가·오피스텔 무료 수익성 진단</p>
+        <h1>상가·오피스텔 임대수익률,<br><em>DSCR·현금흐름</em>까지 한 번에</h1>
+        <p class="lead">매매가·월세·대출 조건만 넣으면 <strong>표면·실질·자기자본 수익률</strong>, 월 현금흐름, <strong>DSCR(원리금상환비율)</strong>, 손익분기 공실률과 상가 임대차보호법 환산보증금을 바로 계산해 드립니다.</p>
+        <ul class="hero-facts" aria-label="반영 기준">
+          <li>취득세 4.6%(상가) · 주거용 오피스텔 1~3%</li>
+          <li>상가건물 임대차보호법 2026.7.1 시행 반영</li>
+          <li>DSCR·손익분기 공실률·금리 스트레스 테스트</li>
+        </ul>
+        <div class="share-row">
+          <button type="button" class="btn btn-ghost btn-sm" data-share>이 계산기 공유하기</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-copy-url>링크 복사</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="ad-slot" id="ad-slot-top" data-ad-slot="ad-slot-top" hidden>
+        <!-- AdSense 반응형 광고 코드를 여기에 넣으세요.
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <span class="ad-label">광고</span>
+      </div>
+    </div>
+
+    <section class="section calc-section" id="calculator">
+      <div class="wrap calc-grid">
+        <form class="panel input-panel" id="calc-form" novalidate autocomplete="off">
+          <div class="panel-head">
+            <span class="step-tag">STEP 1</span>
+            <h2>내 물건·대출 조건 입력</h2>
+            <p>금액은 <strong>만원</strong> 단위입니다. 값을 바꾸면 결과가 바로 업데이트됩니다.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">01</span><label for="ptype">물건 유형</label></div>
+            <div class="select-wrap">
+              <select id="ptype" name="ptype">
+                <option value="commercial" selected>상가·상업용 건물 (취득세 4.6%)</option>
+                <option value="officetel_off">오피스텔 — 업무용 (취득세 4.6%)</option>
+                <option value="officetel_res">오피스텔 — 주거용 (주택 취득세율 1~3%)</option>
+                <option value="office">사무실·근린생활시설 (취득세 4.6%)</option>
+              </select>
+            </div>
+            <p class="hint">유형에 따라 취득 부대비용(취득세·지방교육세)을 자동으로 반영합니다. 주거용 오피스텔은 주택 수에 합산되고 지방교육세율이 다릅니다.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">02</span><label for="price">매매가(취득가액)</label></div>
+            <div class="input-with-unit">
+              <input id="price" name="price" type="number" inputmode="decimal" min="0" step="100" value="50000">
+              <span>만원</span>
+            </div>
+            <div class="chips" id="priceChips" role="group" aria-label="매매가 빠른 선택">
+              <button type="button" data-target="price" data-val="30000">3억</button>
+              <button type="button" data-target="price" data-val="50000">5억</button>
+              <button type="button" data-target="price" data-val="80000">8억</button>
+              <button type="button" data-target="price" data-val="100000">10억</button>
+              <button type="button" data-target="price" data-val="200000">20억</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">03</span><label for="extraRate">취득세 외 부대비용률</label><span class="tag-optional">법무사·채권 등</span></div>
+            <div class="input-with-unit">
+              <input id="extraRate" name="extraRate" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="0.5">
+              <span>%</span>
+            </div>
+            <p class="hint">취득세·지방교육세는 유형에 따라 자동 계산되고, 이 항목에는 법무사 보수·국민주택채권 할인·인지세 등 매매가 대비 비율을 직접 넣습니다.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">04</span><label for="deposit">임차인 보증금</label></div>
+            <div class="input-with-unit">
+              <input id="deposit" name="deposit" type="number" inputmode="decimal" min="0" step="100" value="5000">
+              <span>만원</span>
+            </div>
+            <p class="hint">임대차 계약상 보증금입니다. 투자 회수 시 임차인에게 돌려줘야 하므로 자기자본 산정에서 차감합니다.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">05</span><label for="monthlyRent">월 임대료</label></div>
+            <div class="input-with-unit">
+              <input id="monthlyRent" name="monthlyRent" type="number" inputmode="decimal" min="0" step="5" value="250">
+              <span>만원</span>
+            </div>
+            <div class="segmented" role="radiogroup" aria-label="월 임대료 부가가치세 포함 여부" style="margin-top:8px">
+              <label><input type="radio" name="rentVat" value="excl" checked><span>부가세 별도 (공급가액)</span></label>
+              <label><input type="radio" name="rentVat" value="incl"><span>부가세 포함 (VAT 포함가)</span></label>
+            </div>
+            <p class="hint">상가는 일반과세 사업자가 많아 월세에 부가가치세 10%가 별도로 붙습니다. 임대인 수익률에는 부가세를 뺀 공급가액을 씁니다.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">06</span><label for="vacancy">공실률</label><span class="tag-optional">예상 연 평균</span></div>
+            <div class="input-with-unit">
+              <input id="vacancy" name="vacancy" type="number" inputmode="decimal" min="0" max="100" step="1" value="5">
+              <span>%</span>
+            </div>
+            <p class="hint">임대 중 빈 기간과 다음 임차인 공백(인테리어 기간 등)을 포함한 연평균 공실률입니다.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">07</span><label for="monthlyOpex">월 운영비</label><span class="tag-optional">임대인 부담</span></div>
+            <div class="input-with-unit">
+              <input id="monthlyOpex" name="monthlyOpex" type="number" inputmode="decimal" min="0" step="5" value="20">
+              <span>만원</span>
+            </div>
+            <p class="hint">임대인이 부담하는 재산세·건물보험·수선충당·공용관리비 보전 등 합계입니다. 대출 이자는 넣지 않습니다.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">08</span><label for="loan">대출금액</label></div>
+            <div class="input-with-unit">
+              <input id="loan" name="loan" type="number" inputmode="decimal" min="0" step="100" value="30000">
+              <span>만원</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">09</span><label for="loanRate">대출금리</label></div>
+            <div class="input-row">
+              <div class="input-with-unit">
+                <input id="loanRate" name="loanRate" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="4.5">
+                <span>% 연</span>
+              </div>
+              <div class="input-with-unit">
+                <input id="loanTerm" name="loanTerm" type="number" inputmode="decimal" min="1" max="50" step="1" value="20">
+                <span>년 만기</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">10</span><label for="repay">대출 상환방식</label></div>
+            <div class="select-wrap">
+              <select id="repay" name="repay">
+                <option value="annuity" selected>원리금균등분할상환</option>
+                <option value="equalPrincipal">원금균등분할상환</option>
+                <option value="interestOnly">만기일시상환 (이자만 납부)</option>
+              </select>
+            </div>
+            <p class="hint">DSCR은 보수적으로 1년차 연간 원리금 상환액을 기준으로 계산합니다.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">11</span><label for="region">상가 소재 지역</label><span class="tag-optional">환산보증금 기준</span></div>
+            <div class="select-wrap">
+              <select id="region" name="region">
+                <option value="seoul" selected>서울특별시 (기준 9억 원)</option>
+                <option value="metro">수도권 과밀억제권역·부산 (6억 9천만 원)</option>
+                <option value="city">광역시·세종·파주·화성·안산·용인·김포·광주시 (5억 4천만 원)</option>
+                <option value="other">그 밖의 지역 (3억 7천만 원)</option>
+              </select>
+            </div>
+            <p class="hint">상가건물 임대차보호법의 전체 적용 여부를 가르는 환산보증금(보증금 + 월차임×100) 기준입니다.</p>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="resetBtn">초기화</button>
+            <button type="button" class="btn btn-primary" id="copyBtn">결과 복사</button>
+            <button type="button" class="btn btn-ghost" id="printBtn">인쇄 / PDF</button>
+          </div>
+          <p class="privacy-note">입력한 값은 서버로 전송되지 않으며, 이 브라우저 안에서만 계산됩니다.</p>
+        </form>
+
+        <section class="result-panel" id="result-panel" aria-live="polite" aria-atomic="false">
+          <div id="result-root"><!-- app.js가 렌더링 --></div>
+        </section>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="ad-slot" id="ad-slot-mid" data-ad-slot="ad-slot-mid" hidden>
+        <!-- AdSense 반응형 광고 코드를 여기에 넣으세요.
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <span class="ad-label">광고</span>
+      </div>
+    </div>
+
+    <section class="section kit-section" id="kit">
+      <div class="wrap">
+        <div class="kit-card">
+          <div class="kit-copy">
+            <p class="eyebrow eyebrow-light"><span class="dot"></span> 상권리서치랩 실무 자료</p>
+            <h2>임대수익률만 보고 계약하기 전에, <em>상권·권리금·인허가</em>까지 확인하세요</h2>
+            <p>무료 계산기로 수익률과 DSCR을 확인했다면, 크몽 <strong>상권리서치랩</strong>의 실무 자료로 상권 분석·용도변경·인테리어 견적까지 이어서 점검할 수 있습니다. 건축설계 실무 경험을 담은 체크리스트와 엑셀입니다.</p>
+            <div class="kit-actions">
+              <a class="btn btn-light" href="https://kmong.com/@%EC%83%81%EA%B6%8C%EB%A6%AC%EC%84%9C%EC%B9%98%EB%9E%A9" target="_blank" rel="noopener">크몽 상권리서치랩 전체 상품 보기 <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-outline-light" href="https://kmong.com/gig/920576" target="_blank" rel="noopener">용도변경 건축법규 사전검토 리포트 (55,000원~) <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="kit-list">
+            <article class="kit-item kit-item-featured">
+              <div class="kit-item-top">
+                <span class="kit-badge kit-badge-gold">실무 통합 키트</span>
+                <span class="kit-price">39,000원</span>
+              </div>
+              <h3>상가 인테리어 공정표·자동 견적·법규 엑셀 키트</h3>
+              <p>공종별 자동 견적서, 간트 공정표, 기성·잔금 정산표, 협력업체 발주표, 인허가 체크리스트 + 실무 매뉴얼 PDF.</p>
+              <a class="kit-link" href="https://kmong.com/gig/949763" target="_blank" rel="noopener">크몽에서 보기 →</a>
+            </article>
+            <article class="kit-item">
+              <div class="kit-item-top">
+                <span class="kit-badge">PDF + 엑셀</span>
+                <span class="kit-price">19,000원</span>
+              </div>
+              <h3>상가 용도변경·인테리어 건축법규 점검표</h3>
+              <p>18쪽 가이드북 + 8시트 셀프점검 엑셀 — 용도분류·부설주차장·정화조·편의시설·소방·D-60 타임라인.</p>
+              <a class="kit-link" href="https://kmong.com/gig/942441" target="_blank" rel="noopener">크몽에서 보기 →</a>
+            </article>
+          </div>
+        </div>
+        <p class="kit-foot">※ 상권리서치랩은 건축사 날인·세움터 대관을 대행하지 않습니다. 각 상품의 구성과 가격은 크몽 상품 페이지 기준입니다.</p>
+      </div>
+    </section>
+
+
+    <section class="section" id="formula">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span> 계산 공식 · 원리</p>
+          <h2>수익률과 DSCR은 이렇게 계산합니다</h2>
+          <p>표면 수익률은 “월세 ÷ 매매가”로 간단하지만, 대출 이자·공실·운영비·취득 부대비용을 반영해야 실제 현금흐름이 보입니다.</p>
+        </div>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <h3>① 표면 임대수익률</h3>
+            <code>연 공급가액 임대료 = 월 임대료(부가세 제외) × 12
+표면 수익률(%) = 연 공급가액 임대료 ÷ 매매가 × 100</code>
+            <p style="margin-top:8px;font-size:13px;color:var(--slate);line-height:1.65">부가세 포함 계약이면 월 임대료를 1.1로 나눈 공급가액을 씁니다. 상가 월세는 부가가치세가 별도인 경우가 일반적입니다.</p>
+          </div>
+          <div class="formula-card">
+            <h3>② 실질 수익률 (NOI 기준)</h3>
+            <code>유효 연 임대료 = 연 공급가액 임대료 × (1 − 공실률)
+NOI(순영업소득) = 유효 연 임대료 − 연 운영비
+총투자원가 = 매매가 + 취득세·부대비용
+실질 수익률(%) = NOI ÷ 총투자원가 × 100</code>
+            <p style="margin-top:8px;font-size:13px;color:var(--slate);line-height:1.65">대출 이자를 빼기 전, 물건 자체가 만들어내는 수익성입니다. 취득세(상가 4.6%), 법무사·채권 비용을 포함해야 실제 수익률이 나옵니다.</p>
+          </div>
+          <div class="formula-card">
+            <h3>③ 자기자본수익률 (레버리지)</h3>
+            <code>자기자본 = 총투자원가 − 대출금액 − 임차인 보증금
+연 세전 현금흐름 = NOI − 연간 원리금 상환액
+자기자본수익률(%) = 연 세전 현금흐름 ÷ 자기자본 × 100</code>
+            <p style="margin-top:8px;font-size:13px;color:var(--slate);line-height:1.65">실질 수익률이 대출금리보다 높으면 레버리지가 수익을 키웁니다(정(+)의 레버리지). 반대면 이자 부담이 수익을 갉아먹습니다.</p>
+          </div>
+          <div class="formula-card">
+            <h3>④ DSCR (원리금상환비율)</h3>
+            <code>연간 원리금 상환액 = 월 원리금 × 12 (원리금균등)
+                  원금균등은 1년차 원금+이자 합계
+DSCR = NOI ÷ 연간 원리금 상환액</code>
+            <p style="margin-top:8px;font-size:13px;color:var(--slate);line-height:1.65">DSCR 1.0이면 임대수익으로 원리금을 딱 맞게 갚는 수준입니다. 1.2 이상은 주의, 1.5 이상은 여유로 보는 경우가 많습니다. 금리를 +1%p·+2%p 올린 스트레스 시나리오도 함께 보여 드립니다.</p>
+          </div>
+          <div class="formula-card">
+            <h3>⑤ 손익분기 공실률</h3>
+            <code>손익분기 공실률(%) = [1 − (연 운영비 + 연 원리금) ÷ 연 공급가액 임대료] × 100</code>
+            <p style="margin-top:8px;font-size:13px;color:var(--slate);line-height:1.65">공실률이 이 값을 넘으면 대출 원리금을 임대수익으로 감당하지 못하고 보증금·자기자본을 까먹게 됩니다.</p>
+          </div>
+          <div class="formula-card">
+            <h3>⑥ 상가 임대차보호법 환산보증금</h3>
+            <code>환산보증금 = 보증금 + 월 차임 × 100
+(부가세·관리비 제외, 시행령 제2조)</code>
+            <p style="margin-top:8px;font-size:13px;color:var(--slate);line-height:1.65">지역별 기준액(서울 9억·과밀억제권역·부산 6.9억·광역시 등 5.4억·그 밖 3.7억) 이하면 5% 증액상한·확정일자 우선변제 등 법이 전부 적용됩니다. 넘으면 대항력·갱신요구권·권리금 보호 등 일부만 적용됩니다.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section alt" id="basis">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span> 2026년 기준</p>
+          <h2>2026년 상가·오피스텔 임대 기준 한눈에 보기</h2>
+          <p>취득세·부가가치세·상가 임대차보호법 기준과 DSCR 관행 기준입니다. 기준일 2026년 12월.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">상가·오피스텔 임대수익률 계산 관련 2026년 기준표</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">2026년 기준</th><th scope="col">근거</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">상가·업무용 오피스텔 취득세</th><td>취득세 4% + 지방교육세 0.4% = <strong>4.6%</strong></td><td>지방세법 제11조·제151조</td></tr>
+              <tr><th scope="row">주거용 오피스텔 취득세(1주택)</th><td>6억 이하 1.1% · 6~9억 1~3%(누진) · 9억 초과 3.3% (지방교육세 포함, 85㎡ 초과 주택은 농특세 0.2% 별도)</td><td>지방세법 제11조 제1항 제8호</td></tr>
+              <tr><th scope="row">상가 월세 부가가치세</th><td>일반과세 사업자 상가 임대료에 <strong>10%</strong> 별도 부과(간이과세·면세 해당 여부 확인)</td><td>부가가치세법</td></tr>
+              <tr><th scope="row">상가 임대차보호법 환산보증금</th><td>보증금 + 월 차임 × 100 · 서울 9억 / 과밀억제권역·부산 6.9억 / 광역시 등 5.4억 / 그 밖 3.7억 원</td><td>상가건물 임대차보호법 제2조·시행령 제2조(2026.7.1 시행)</td></tr>
+              <tr><th scope="row">차임 증액 상한</th><td>기준 이하 계약은 보증금·월세 각각 <strong>5%</strong> 이내, 1년 내 재청구 불가</td><td>상가건물 임대차보호법 제11조</td></tr>
+              <tr><th scope="row">계약갱신요구권</th><td>최초 임대차 기간 포함 <strong>총 10년</strong>까지 갱신 요구 가능(환산보증금 초과 계약도 적용)</td><td>상가건물 임대차보호법 제10조</td></tr>
+              <tr><th scope="row">관리비 내역 제공</th><td>2026.5.12 이후 체결·갱신 계약부터 임차인이 관리비 내역 제공을 청구할 수 있음</td><td>상가건물 임대차보호법 제19조의2(2026.5.12 시행)</td></tr>
+              <tr><th scope="row">DSCR 관행 기준</th><td>1.0 미만 위험 · 1.0~1.2 주의 · 1.2~1.5 양호 · 1.5 이상 여유(금융기관 심사 기준은 상이)</td><td>은행·상업용 부동산 대출 실무 관행</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rules-grid">
+          <div class="rule-card"><h3>취득세 외 비용을 빠뜨리면 수익률이 부풀려집니다</h3><p>상가 5억 원 취득 시 취득세·지방교육세만 2,300만 원(4.6%)이고, 법무사 보수·국민주택채권·인지세까지 더하면 취득 부대비용이 2,500만 원 안팎입니다. 총투자원가에 반영해야 실질 수익률이 정확해집니다.</p></div>
+          <div class="rule-card"><h3>보증금은 수익이 아니라 빌린 돈입니다</h3><p>임차인 보증금은 계약 종료 시 돌려줘야 하므로 수익률 계산에서는 자기자본에서 차감하되, 실제 운용자금(레버리지)에는 포함해 계산합니다.</p></div>
+          <div class="rule-card"><h3>권리금·시설비는 별도 계획으로</h3><p>상가 매매에는 기존 권리금·시설 인수 비용이 붙는 경우가 많습니다. 이 계산기는 건물 가격 기준이며, 권리금·인테리어비는 별도 예산으로 점검하세요.</p></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section alt" id="faq">
+      <div class="wrap narrower">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span> 자주 묻는 질문</p>
+          <h2>상가 임대수익률·DSCR FAQ</h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>표면 임대수익률과 실질 수익률은 뭐가 다른가요?</summary>
+            <div class="faq-body"><p><strong>표면(총) 임대수익률</strong>은 연 임대료를 매매가로 나눈 값으로, 계산이 간단하지만 공실·운영비·취득 부대비용을 반영하지 않습니다. <strong>실질(순) 수익률</strong>은 공실과 운영비를 뺀 순영업소득(NOI)을 취득세·부대비용을 포함한 총투자원가로 나눈 값입니다. 실제 계약 판단에는 실질 수익률과 대출 이자를 반영한 자기자본수익률을 함께 보셔야 합니다.</p></div>
+          </details>
+          <details>
+            <summary>DSCR이 1.0이면 어떤 의미인가요?</summary>
+            <div class="faq-body"><p>DSCR(원리금상환비율)은 NOI를 연간 원리금 상환액으로 나눈 값입니다. <strong>1.0</strong>이면 임대수익으로 원리금을 딱 맞게 갚는 수준으로, 공실이나 금리 인상이 조금만 생겨도 자기자본을 투입해야 합니다. 실무에서는 1.2~1.5 이상을 안전권으로 보는 경우가 많지만, 금융기관·상품별 심사 기준은 다릅니다.</p></div>
+          </details>
+          <details>
+            <summary>상가 월세는 부가가치세를 포함해서 계산하나요?</summary>
+            <div class="faq-body"><p>아니요. 부가가치세는 임대인이 사업자로서 세무서에 납부하는 세금이므로 임대수익률 계산에는 <strong>부가세를 뺀 공급가액</strong>을 사용합니다. 계약서상 월세가 “부가세 포함” 금액이면 1.1로 나눈 공급가액을 입력하세요. 간이과세자·면세 사업장 여부에 따라 실제 세 부담은 달라집니다.</p></div>
+          </details>
+          <details>
+            <summary>취득세율은 상가와 오피스텔이 어떻게 다른가요?</summary>
+            <div class="faq-body"><p>상가·업무용 오피스텔·사무실은 취득세 4%에 지방교육세 0.4%를 더해 <strong>4.6%</strong>입니다. 주거용 오피스텔(취득 당시 주거용으로 사용)은 주택으로 보아 <strong>1~3%</strong>(6억 이하 1%, 6~9억 1~3% 누진, 9억 초과 3%)에 지방교육세 10%가 붙고, 주택 수에도 합산됩니다. 주거용 오피스텔은 취득 후 60일 내 전입신고 등 요건을 확인하세요.</p></div>
+          </details>
+          <details>
+            <summary>상가 임대차보호법 환산보증금이란 무엇인가요?</summary>
+            <div class="faq-body"><p>보증금과 월세를 하나의 금액으로 환산한 값으로 <strong>보증금 + 월차임 × 100</strong>입니다(부가세·관리비 제외). 서울 9억 원, 수도권 과밀억제권역·부산 6억 9천만 원, 광역시·세종 등 5억 4천만 원, 그 밖의 지역 3억 7천만 원 이하면 임대차보호법이 전부 적용됩니다. 넘으면 5% 증액 상한·확정일자 우선변제 등은 빠지고 대항력·갱신요구권·권리금 보호 등만 적용됩니다.</p></div>
+          </details>
+          <details>
+            <summary>대출을 많이 받으면 수익률이 높아지나요?</summary>
+            <div class="faq-body"><p>아닙니다. 실질 수익률이 대출금리보다 높을 때만 레버리지가 자기자본수익률을 끌어올립니다. 반대로 대출금리가 수익률보다 높으면 이자가 임대수익을 갉아먹고, 공실·금리 인상 시 DSCR이 1.0 아래로 떨어질 수 있습니다. 대출금리를 1%p·2%p 올린 경우와 공실이 늘어난 경우를 반드시 스트레스 테스트하세요.</p></div>
+          </details>
+          <details>
+            <summary>계산 결과만 믿고 계약해도 되나요?</summary>
+            <div class="faq-body"><p>이 계산기는 입력값을 바탕으로 한 <strong>참고용 추정</strong>입니다. 실제 상가의 공실률·임대료 시세, 권리금, 철거·원상복구 비용, 재산세 과세표준, 관리비 정산 방식, 대출 심사 조건에 따라 결과가 달라집니다. 계약 전 등기부등본·건축물대장·임대차계약서와 현장 상권을 확인하고, 필요하면 공인중개사·세무사·건축사에게 상담하세요.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div class="footer-brand">
+          <strong>상권리서치랩 계산기 허브</strong>
+          <p>건축·상가·세무·금융 숫자를 계약 전에 먼저 확인하는 무료 웹 계산기 모음입니다. 모든 계산은 브라우저 안에서만 실행되며 입력값은 서버로 전송되지 않습니다.</p>
+          <div class="footer-legal">
+            <a href="../about.html">사이트 소개</a>
+            <a href="../privacy.html">개인정보처리방침</a>
+            <a href="../contact.html">문의 안내</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>무료 계산기</h4>
+          <a href="../commercial-yield-calculator/">상가·오피스텔 임대수익률 & DSCR 계산기</a>
+          <a href="../real-estate-tax-calculator/">부동산 취득세·중개보수·등기비용 통합 계산기</a>
+          <a href="../interior-quote-calculator/">상가·사무실 인테리어 평당 견적 & 공정 기간 계산기</a>
+          <a href="../dsr-loan-calculator/">대출 DSR & 원리금균등·원금균등 상환 비교 계산기</a>
+          <a href="../severance-salary-calculator/">2026 연봉 실수령액 & 퇴직금 자동 계산기</a>
+          <a href="../building-use-calculator/">상가 용도변경·주차대수·인허가 3초 자가진단기</a>
+        </div>
+        <div class="footer-col">
+          <h4>실무 자료</h4>
+          <a href="https://kmong.com/@%EC%83%81%EA%B6%8C%EB%A6%AC%EC%84%9C%EC%B9%98%EB%9E%A9" target="_blank" rel="noopener">크몽 상권리서치랩 프로필 ↗</a>
+          <a href="https://kmong.com/gig/949763" target="_blank" rel="noopener">인테리어 자동견적·공정표 엑셀 키트 ↗</a>
+          <a href="https://kmong.com/gig/942441" target="_blank" rel="noopener">상가 용도변경·법규 점검표 ↗</a>
+          <a href="https://kmong.com/gig/920576" target="_blank" rel="noopener">용도변경 법규 사전검토 리포트 ↗</a>
+        </div>
+      </div>
+      <p class="disclaimer"><strong>면책 안내</strong> — 본 사이트의 계산 결과는 2026년 12월 현행 법령·공개 요율을 바탕으로 한 일반적인 추정치이며, 세무·법률·대출·투자 자문이 아닙니다. 개별 사실관계, 지자체 조례, 금융회사 심사, 전세·임대차 계약 조건에 따라 실제 금액과 결과가 달라질 수 있습니다. 계약·신고·대출 실행 전에는 반드시 세무사·법무사·건축사·금융기관 등 전문가와 관할 기관에 확인하시기 바랍니다.</p>
+      <div class="footer-bottom">
+        <span>© 2026 상권리서치랩 · 상권리서치랩 계산기 허브</span>
+        <span>무료 · 회원가입 없음 · 입력값 서버 미전송</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/common.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
