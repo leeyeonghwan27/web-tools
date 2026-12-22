@@ -11,12 +11,21 @@
      ------------------------------------------------------------------------ */
   var SITE_CONFIG = {
     adsEnabled: false, // true + AdSense 코드 삽입 시 .ad-slot 표시
+    /* 제휴 링크(쿠팡 파트너스 등) 슬롯 — 기본 비활성.
+       실제 파트너스 ID·상품 링크 발급 전에는 affiliateEnabled:false, affiliateItems:[] 유지. */
+    affiliateEnabled: false,
+    affiliatePartnerId: '', // TODO: 쿠팡 파트너스 발급 ID (예: AF1234567) — 발급 후에만 입력
+    affiliateDisclosure: '이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
+    affiliateItems: [
+      // TODO: 실제 제휴 상품 링크 발급 후 { slot: 'all', label: '상품명', note: '설명', url: 'https://...' } 추가
+    ],
     links: {
       profile: 'https://kmong.com/@%EC%83%81%EA%B6%8C%EB%A6%AC%EC%84%9C%EC%B9%98%EB%9E%A9',
+      // 용도변경 건축법규 사전검토 리포트 — 판매 중 (5,000원~)
       reviewReport: 'https://kmong.com/gig/920576',
-      // TODO: 크몽 942441(상가 용도변경/인테리어 건축법규 점검표, 19,000원) 승인 후 아래 주소를 'https://kmong.com/gig/942441'로 교체
+      // 크몽 심사 중(#942441, 점검표 19,000원 예정) — 승인 후 'https://kmong.com/gig/942441'로 교체
       kitChecklist: 'https://kmong.com/@%EC%83%81%EA%B6%8C%EB%A6%AC%EC%84%9C%EC%B9%98%EB%9E%A9',
-      // TODO: 크몽 39,000원 통합 키트(공정표·자동 견적·법규 엑셀 키트) 등록·승인 후 실제 상품 URL로 교체
+      // 크몽 심사 중(#949763, 통합 엑셀 키트 39,000원 예정) — 승인 후 'https://kmong.com/gig/949763'로 교체
       kitIntegrated: 'https://kmong.com/@%EC%83%81%EA%B6%8C%EB%A6%AC%EC%84%9C%EC%B9%98%EB%9E%A9'
     }
   };
@@ -807,6 +816,52 @@
     if (SITE_CONFIG.adsEnabled) {
       $all('.ad-slot').forEach(function (el) { el.hidden = false; });
     }
+    renderAffiliates();
+  }
+
+  /* 제휴 링크 슬롯 — affiliateEnabled === true이고 affiliateItems에 https 링크가 있을 때만 표시 */
+  function renderAffiliates() {
+    var slots = $all('.affiliate-slot');
+    if (!slots.length) return;
+    var items = (SITE_CONFIG.affiliateEnabled && Array.isArray(SITE_CONFIG.affiliateItems)) ? SITE_CONFIG.affiliateItems : [];
+    slots.forEach(function (slot) {
+      var key = slot.getAttribute('data-affiliate') || 'all';
+      var list = items.filter(function (it) {
+        if (!it || !it.label || !it.url) return false;
+        if (!/^https:\/\//i.test(String(it.url))) return false;
+        return key === 'all' || !it.slot || it.slot === key;
+      });
+      if (!list.length) { slot.hidden = true; return; }
+      while (slot.firstChild) slot.removeChild(slot.firstChild);
+      var head = document.createElement('div');
+      head.className = 'affiliate-head';
+      head.textContent = '제휴 링크';
+      slot.appendChild(head);
+      var wrap = document.createElement('div');
+      wrap.className = 'affiliate-list';
+      list.forEach(function (it) {
+        var a = document.createElement('a');
+        a.className = 'affiliate-item';
+        a.href = String(it.url);
+        a.target = '_blank';
+        a.rel = 'sponsored noopener';
+        var strong = document.createElement('strong');
+        strong.textContent = String(it.label);
+        a.appendChild(strong);
+        if (it.note) {
+          var span = document.createElement('span');
+          span.textContent = String(it.note);
+          a.appendChild(span);
+        }
+        wrap.appendChild(a);
+      });
+      slot.appendChild(wrap);
+      var disc = document.createElement('p');
+      disc.className = 'affiliate-disclosure';
+      disc.textContent = SITE_CONFIG.affiliateDisclosure || '이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
+      slot.appendChild(disc);
+      slot.hidden = false;
+    });
   }
 
   function readInitialStateFromQuery() {

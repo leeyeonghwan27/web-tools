@@ -63,13 +63,14 @@ git add -A && git commit -m "site url" && git push
 ```js
 links: {
   profile: 'https://kmong.com/@%EC%83%81%EA%B6%8C%EB%A6%AC%EC%84%9C%EC%B9%98%EB%9E%A9', // 상권리서치랩 프로필
-  reviewReport: 'https://kmong.com/gig/920576',   // 용도변경 건축법규 사전검토 리포트 (승인 완료)
-  kitChecklist: '...',   // 942441 점검표(19,000원) 승인 후 https://kmong.com/gig/942441 로 교체
-  kitIntegrated: '...'   // 39,000원 통합 키트 등록·승인 후 실제 상품 URL로 교체
+  reviewReport: 'https://kmong.com/gig/920576',   // 용도변경 건축법규 사전검토 리포트 — 판매 중 (5,000원~)
+  kitChecklist: '...',   // 크몽 심사 중 #942441 점검표(19,000원 예정) 승인 후 https://kmong.com/gig/942441 로 교체
+  kitIntegrated: '...'   // 크몽 심사 중 #949763 통합 엑셀 키트(39,000원 예정) 승인 후 실제 상품 URL로 교체
 }
 ```
 
 - 승인 전 상품은 프로필 주소로 연결해 두었습니다. 승인되면 `kitChecklist` / `kitIntegrated`만 바꾸면 전체 CTA에 반영됩니다.
+- 제휴 링크(쿠팡 파트너스 등) 슬롯: `SITE_CONFIG.affiliateEnabled`(기본 `false`), `affiliatePartnerId`, `affiliateDisclosure`, `affiliateItems`를 채우면 `.affiliate-slot`에 링크와 공정위 대가성 문구가 표시됩니다.
 
 ### 2) Google AdSense
 
