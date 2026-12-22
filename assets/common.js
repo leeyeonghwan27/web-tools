@@ -5,14 +5,28 @@
 (function (global) {
   'use strict';
 
-  /* 광고 설정 ---------------------------------------------------------------
-     adsEnabled: true 로 바꾸고 index.html <head> 주석의 AdSense 스크립트를
-     해제하면 페이지의 .ad-slot 이 표시됩니다. (게시자 ID 치환 필요) */
+  /* 광고·제휴 설정 -----------------------------------------------------------
+     adsEnabled: true 로 바꾸고 각 페이지 <head>의 AdSense 스크립트를 확인하면
+     페이지의 .ad-slot 이 표시됩니다.
+     affiliateEnabled: 쿠팡 파트너스 등 제휴 링크 슬롯(.affiliate-slot) 스위치.
+       기본값은 false라서 페이지에 어떤 제휴 링크·배너도 노출되지 않습니다.
+       실제 파트너스 ID·상품 링크가 발급되면 affiliateItems에 추가하고
+       affiliateEnabled를 true로 바꾸면 공정위 대가성 문구와 함께 표시됩니다. */
   var SITE = {
     adsEnabled: false,
+    affiliateEnabled: false,
+    affiliatePartnerId: '', // TODO: 쿠팡 파트너스 발급 ID (예: AF1234567) — 발급 후에만 입력
+    affiliateDisclosure: '이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
+    affiliateItems: [
+      // TODO: 실제 제휴 상품 링크가 발급되면 아래 형식으로 추가
+      // { slot: 'all', label: '상품명', note: '한 줄 설명', url: 'https://link.coupang.com/a/XXXXXXX' }
+    ],
     siteName: '상권리서치랩 계산기 허브',
     kmongProfile: 'https://kmong.com/@%EC%83%81%EA%B6%8C%EB%A6%AC%EC%84%9C%EC%B9%98%EB%9E%A9',
-    kmongKit949763: 'https://kmong.com/gig/949763'
+    kmongGig920576: 'https://kmong.com/gig/920576', // 용도변경 건축법규 사전검토 리포트 (5,000원~)
+    kmongGig919725: 'https://kmong.com/gig/919725', // 창업 입지 분석 리포트 (5,000원~)
+    kmongGig920617: 'https://kmong.com/gig/920617', // CAD 도면 DWG 변환 (5,000원~)
+    kmongGig955423: 'https://kmong.com/gig/955423'  // 구글시트·엑셀 반복 업무 자동화 (15,000원~)
   };
   global.HubSite = SITE;
 
@@ -122,10 +136,56 @@
     apply('all');
   }
 
+  /* 제휴 링크 슬롯 — affiliateEnabled === true이고 affiliateItems에 https 링크가 있을 때만 표시 */
+  function renderAffiliate() {
+    var slots = $$('.affiliate-slot');
+    if (!slots.length) return;
+    var items = (SITE.affiliateEnabled && Array.isArray(SITE.affiliateItems)) ? SITE.affiliateItems : [];
+    slots.forEach(function (slot) {
+      var key = slot.getAttribute('data-affiliate') || 'all';
+      var list = items.filter(function (it) {
+        if (!it || !it.label || !it.url) return false;
+        if (!/^https:\/\//i.test(String(it.url))) return false;
+        return key === 'all' || !it.slot || it.slot === key;
+      });
+      if (!list.length) { slot.hidden = true; return; }
+      while (slot.firstChild) slot.removeChild(slot.firstChild);
+      var head = document.createElement('div');
+      head.className = 'affiliate-head';
+      head.textContent = '제휴 링크';
+      slot.appendChild(head);
+      var wrap = document.createElement('div');
+      wrap.className = 'affiliate-list';
+      list.forEach(function (it) {
+        var a = document.createElement('a');
+        a.className = 'affiliate-item';
+        a.href = String(it.url);
+        a.target = '_blank';
+        a.rel = 'sponsored noopener';
+        var strong = document.createElement('strong');
+        strong.textContent = String(it.label);
+        a.appendChild(strong);
+        if (it.note) {
+          var span = document.createElement('span');
+          span.textContent = String(it.note);
+          a.appendChild(span);
+        }
+        wrap.appendChild(a);
+      });
+      slot.appendChild(wrap);
+      var disc = document.createElement('p');
+      disc.className = 'affiliate-disclosure';
+      disc.textContent = SITE.affiliateDisclosure || '이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
+      slot.appendChild(disc);
+      slot.hidden = false;
+    });
+  }
+
   function init() {
     if (SITE.adsEnabled) {
       $$('.ad-slot').forEach(function (el) { el.hidden = false; });
     }
+    renderAffiliate();
     bindShare();
     bindFilters();
     $$('[data-copy-url]').forEach(function (btn) {
@@ -134,6 +194,7 @@
   }
 
   global.Hub = {
+    renderAffiliate: renderAffiliate,
     toast: toast, copyText: copyText, share: share,
     fmtWon: fmtWon, fmtMan: fmtMan, toManWon: toManWon, clamp: clamp, numVal: numVal, esc: esc, $: $, $$: $$
   };
