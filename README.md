@@ -42,9 +42,9 @@
 3. 각 `.ad-slot` 안의 `<ins class="adsbygoogle" ...>` 코드에 `data-ad-slot` 값을 넣습니다.
 4. 루트 `ads.txt`에 `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0` 한 줄을 추가하면 됩니다(게시자 ID 확정 후).
 
-## 제후 링크 슬롯 (쿠팡 파트너스 등)
+## 제휴 링크 슬롯 (쿠팡 파트너스 등)
 
-- 기본값은 꺼짐(`assets/common.js`의 `SITE.affiliateEnabled: false`)이라 페이지에 어떤 제후 링크·배너도 노출되지 않습니다.
+- 기본값은 꺼짐(`assets/common.js`의 `SITE.affiliateEnabled: false`)이라 페이지에 어떤 제휴 링크·배너도 노출되지 않습니다.
 - 발급받은 파트너스 ID·상품 링크가 생기면 `SITE.affiliateItems`에 `{ slot: 'all', label, note, url }` 형식으로 넣고 `affiliateEnabled: true`로 바꾸면 각 계산기 페이지의 `.affiliate-slot`에 링크와 공정위 대가성 문구(`SITE.affiliateDisclosure`)가 함께 표시됩니다.
 - `building-use-calculator/`는 자체 `app.js`의 `SITE_CONFIG`에 같은 설정이 있습니다.
 
