@@ -70,7 +70,7 @@ links: {
 ```
 
 - 승인 전 상품은 프로필 주소로 연결해 두었습니다. 승인되면 `kitChecklist` / `kitIntegrated`만 바꾸면 전체 CTA에 반영됩니다.
-- 제휴 링크(쿠팡 파트너스 등) 슬롯: `SITE_CONFIG.affiliateEnabled`(기본 `false`), `affiliatePartnerId`, `affiliateDisclosure`, `affiliateItems`를 채우면 `.affiliate-slot`에 링크와 공정위 대가성 문구가 표시됩니다.
+- 제휴 슬롯(쿠팡 파트너스): `SITE_CONFIG.affiliateEnabled: true`, `affiliatePartnerId: 'AF2837274'`, `affiliateBannerId: 1070557`일 때 `widgets.html` iframe 배너(모바일 폭 자동 조정)와 공정위 대가성 문구(`affiliateDisclosure`)가 `.affiliate-slot`에 표시됩니다. 텍스트 링크는 `affiliateItems`에 추가합니다.
 
 ### 2) Google AdSense
 

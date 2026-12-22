@@ -11,13 +11,17 @@
      ------------------------------------------------------------------------ */
   var SITE_CONFIG = {
     adsEnabled: false, // true + AdSense 코드 삽입 시 .ad-slot 표시
-    /* 제휴 링크(쿠팡 파트너스 등) 슬롯 — 기본 비활성.
-       실제 파트너스 ID·상품 링크 발급 전에는 affiliateEnabled:false, affiliateItems:[] 유지. */
-    affiliateEnabled: false,
-    affiliatePartnerId: '', // TODO: 쿠팡 파트너스 발급 ID (예: AF1234567) — 발급 후에만 입력
+    /* 제휴 슬롯(쿠팡 파트너스 등) — affiliateEnabled:false면 어떤 제휴 배너·링크도 노출되지 않습니다.
+       true이면 쿠팡 파트너스 다이나믹 배너(iframe)와 affiliateItems 링크를 대가성 문구와 함께 표시합니다. */
+    affiliateEnabled: true,
+    affiliatePartnerId: 'AF2837274', // 쿠팡 파트너스 추적 코드(trackingCode)
+    affiliateBannerId: 1070557, // 쿠팡 파트너스 다이나믹 배너 id
+    affiliateBannerTemplate: 'carousel',
+    affiliateBannerMaxWidth: 680, // 데스크톱 기준 폭 — 모바일에서는 컨테이너 폭에 맞춰 자동 축소
+    affiliateBannerHeight: 140,
     affiliateDisclosure: '이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     affiliateItems: [
-      // TODO: 실제 제휴 상품 링크 발급 후 { slot: 'all', label: '상품명', note: '설명', url: 'https://...' } 추가
+      // (선택) 텍스트 제휴 링크를 함께 노출하려면 { slot: 'all', label: '상품명', note: '설명', url: 'https://...' } 추가
     ],
     links: {
       profile: 'https://kmong.com/@%EC%83%81%EA%B6%8C%EB%A6%AC%EC%84%9C%EC%B9%98%EB%9E%A9',
@@ -819,10 +823,49 @@
     renderAffiliates();
   }
 
-  /* 제휴 링크 슬롯 — affiliateEnabled === true이고 affiliateItems에 https 링크가 있을 때만 표시 */
+  /* 쿠팡 파트너스 다이나믹 배너 — g.js(document.write) 대신 widgets.html iframe으로 안전하게 삽입 */
+  function hasAffiliateBanner() {
+    var id = SITE_CONFIG.affiliateBannerId;
+    return SITE_CONFIG.affiliateEnabled === true && !!SITE_CONFIG.affiliatePartnerId && id !== '' && id !== null && id !== undefined;
+  }
+  function coupangBannerUrl(width) {
+    var h = parseInt(SITE_CONFIG.affiliateBannerHeight, 10) || 140;
+    return 'https://ads-partners.coupang.com/widgets.html?id=' + encodeURIComponent(String(SITE_CONFIG.affiliateBannerId)) +
+      '&template=' + encodeURIComponent(SITE_CONFIG.affiliateBannerTemplate || 'carousel') +
+      '&trackingCode=' + encodeURIComponent(String(SITE_CONFIG.affiliatePartnerId)) +
+      '&subId=&width=' + encodeURIComponent(String(width)) +
+      '&height=' + encodeURIComponent(String(h)) + '&tsource=';
+  }
+  function fitAffiliateBanner(slot, iframe) {
+    var maxW = parseInt(SITE_CONFIG.affiliateBannerMaxWidth, 10) || 680;
+    var cs = window.getComputedStyle(slot);
+    var avail = slot.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    var w = Math.min(maxW, Math.max(280, Math.floor(avail)));
+    if (iframe.getAttribute('width') !== String(w)) {
+      iframe.setAttribute('width', String(w));
+      iframe.setAttribute('src', coupangBannerUrl(w));
+    }
+  }
+  var affiliateResizeTimer = null;
+  function bindAffiliateResize() {
+    if (bindAffiliateResize.bound) return;
+    bindAffiliateResize.bound = true;
+    window.addEventListener('resize', function () {
+      clearTimeout(affiliateResizeTimer);
+      affiliateResizeTimer = setTimeout(function () {
+        $all('.affiliate-slot').forEach(function (slot) {
+          var iframe = $('.affiliate-banner-frame', slot);
+          if (iframe && !slot.hidden) fitAffiliateBanner(slot, iframe);
+        });
+      }, 150);
+    });
+  }
+
+  /* 제휴 슬롯 — affiliateEnabled === true일 때 쿠팡 파트너스 배너와 제휴 링크를 표시 */
   function renderAffiliates() {
     var slots = $all('.affiliate-slot');
     if (!slots.length) return;
+    var bannerOn = hasAffiliateBanner();
     var items = (SITE_CONFIG.affiliateEnabled && Array.isArray(SITE_CONFIG.affiliateItems)) ? SITE_CONFIG.affiliateItems : [];
     slots.forEach(function (slot) {
       var key = slot.getAttribute('data-affiliate') || 'all';
@@ -831,37 +874,55 @@
         if (!/^https:\/\//i.test(String(it.url))) return false;
         return key === 'all' || !it.slot || it.slot === key;
       });
-      if (!list.length) { slot.hidden = true; return; }
+      if (!list.length && !bannerOn) { slot.hidden = true; return; }
       while (slot.firstChild) slot.removeChild(slot.firstChild);
       var head = document.createElement('div');
       head.className = 'affiliate-head';
-      head.textContent = '제휴 링크';
+      head.textContent = bannerOn ? '제휴 · 쿠팡 파트너스' : '제휴 링크';
       slot.appendChild(head);
-      var wrap = document.createElement('div');
-      wrap.className = 'affiliate-list';
-      list.forEach(function (it) {
-        var a = document.createElement('a');
-        a.className = 'affiliate-item';
-        a.href = String(it.url);
-        a.target = '_blank';
-        a.rel = 'sponsored noopener';
-        var strong = document.createElement('strong');
-        strong.textContent = String(it.label);
-        a.appendChild(strong);
-        if (it.note) {
-          var span = document.createElement('span');
-          span.textContent = String(it.note);
-          a.appendChild(span);
-        }
-        wrap.appendChild(a);
-      });
-      slot.appendChild(wrap);
+      if (bannerOn) {
+        var box = document.createElement('div');
+        box.className = 'affiliate-banner';
+        var iframe = document.createElement('iframe');
+        iframe.className = 'affiliate-banner-frame';
+        iframe.title = '쿠팡 파트너스 추천 상품 배너';
+        iframe.height = String(parseInt(SITE_CONFIG.affiliateBannerHeight, 10) || 140);
+        iframe.setAttribute('scrolling', 'no');
+        iframe.setAttribute('frameborder', '0');
+        iframe.setAttribute('loading', 'lazy');
+        iframe.setAttribute('referrerpolicy', 'unsafe-url');
+        box.appendChild(iframe);
+        slot.appendChild(box);
+      }
+      if (list.length) {
+        var wrap = document.createElement('div');
+        wrap.className = 'affiliate-list';
+        list.forEach(function (it) {
+          var a = document.createElement('a');
+          a.className = 'affiliate-item';
+          a.href = String(it.url);
+          a.target = '_blank';
+          a.rel = 'sponsored noopener';
+          var strong = document.createElement('strong');
+          strong.textContent = String(it.label);
+          a.appendChild(strong);
+          if (it.note) {
+            var span = document.createElement('span');
+            span.textContent = String(it.note);
+            a.appendChild(span);
+          }
+          wrap.appendChild(a);
+        });
+        slot.appendChild(wrap);
+      }
       var disc = document.createElement('p');
       disc.className = 'affiliate-disclosure';
       disc.textContent = SITE_CONFIG.affiliateDisclosure || '이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
       slot.appendChild(disc);
       slot.hidden = false;
+      if (bannerOn) fitAffiliateBanner(slot, $('.affiliate-banner-frame', slot));
     });
+    if (bannerOn) bindAffiliateResize();
   }
 
   function readInitialStateFromQuery() {
